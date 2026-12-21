@@ -234,6 +234,41 @@ pub enum StartIcon {
     Grid,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "lowercase")]
+pub enum AppsPlacement {
+    #[default]
+    Dock,
+    Taskbar,
+    Hidden,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "lowercase")]
+pub enum DockAlign {
+    Start,
+    #[default]
+    Center,
+    End,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "kebab-case")]
+pub enum ClockAnchor {
+    #[default]
+    Taskbar,
+    TopLeft,
+    TopCenter,
+    TopRight,
+    MiddleLeft,
+    Center,
+    MiddleRight,
+    BottomLeft,
+    BottomCenter,
+    BottomRight,
+    Free,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct TaskbarSettings {
@@ -254,6 +289,14 @@ pub struct TaskbarSettings {
     pub seconds: bool,
     pub glass: bool,
     pub border: bool,
+    pub apps_placement: AppsPlacement,
+    pub dock_position: TaskbarPosition,
+    pub dock_align: DockAlign,
+    pub clock_anchor: ClockAnchor,
+    pub clock_x: i32,
+    pub clock_y: i32,
+    pub clock_size: i32,
+    pub clock_card: bool,
 }
 
 impl Default for TaskbarSettings {
@@ -276,6 +319,14 @@ impl Default for TaskbarSettings {
             seconds: false,
             glass: true,
             border: true,
+            apps_placement: AppsPlacement::Dock,
+            dock_position: TaskbarPosition::Bottom,
+            dock_align: DockAlign::Center,
+            clock_anchor: ClockAnchor::Taskbar,
+            clock_x: 50,
+            clock_y: 12,
+            clock_size: 16,
+            clock_card: false,
         }
     }
 }
@@ -292,6 +343,7 @@ impl TaskbarSettings {
                 preset: TaskbarPreset::Windows,
                 position: TaskbarPosition::Bottom,
                 size: 44,
+                apps_placement: AppsPlacement::Taskbar,
                 ..base
             },
             TaskbarPreset::Compact => Self {
@@ -309,6 +361,8 @@ impl TaskbarSettings {
                 position: TaskbarPosition::Left,
                 size: 52,
                 show_date: false,
+                apps_placement: AppsPlacement::Dock,
+                dock_position: TaskbarPosition::Right,
                 ..base
             },
         }
@@ -496,6 +550,12 @@ fn enum_of<T: DeserializeOwned + Default>(map: Option<&Map<String, Value>>, key:
         .unwrap_or_default()
 }
 
+fn enum_or<T: DeserializeOwned>(map: Option<&Map<String, Value>>, key: &str, fallback: T) -> T {
+    map.and_then(|m| m.get(key))
+        .and_then(|v| serde_json::from_value(v.clone()).ok())
+        .unwrap_or(fallback)
+}
+
 fn pick_i32(map: Option<&Map<String, Value>>, key: &str, allowed: &[i32], fallback: i32) -> i32 {
     map.and_then(|m| m.get(key))
         .and_then(Value::as_f64)
@@ -547,6 +607,14 @@ fn taskbar_from_map(tb: Option<&Map<String, Value>>) -> TaskbarSettings {
         seconds: bool_of(tb, "seconds", d.seconds),
         glass: bool_of(tb, "glass", d.glass),
         border: bool_of(tb, "border", d.border),
+        apps_placement: enum_of(tb, "appsPlacement"),
+        dock_position: enum_or(tb, "dockPosition", d.dock_position),
+        dock_align: enum_of(tb, "dockAlign"),
+        clock_anchor: enum_of(tb, "clockAnchor"),
+        clock_x: num_of(tb, "clockX", d.clock_x, 0, 100),
+        clock_y: num_of(tb, "clockY", d.clock_y, 0, 100),
+        clock_size: num_of(tb, "clockSize", d.clock_size, 12, 48),
+        clock_card: bool_of(tb, "clockCard", d.clock_card),
     }
 }
 
@@ -707,13 +775,29 @@ mod tests {
         assert_eq!(d.taskbar.start_icon, StartIcon::Crab);
         assert!(d.taskbar.show_tray && d.taskbar.show_clock && d.taskbar.show_date);
         assert!(!d.taskbar.seconds);
+        assert_eq!(d.taskbar.apps_placement, AppsPlacement::Dock);
+        assert_eq!(d.taskbar.dock_position, TaskbarPosition::Bottom);
+        assert_eq!(d.taskbar.dock_align, DockAlign::Center);
+        assert_eq!(d.taskbar.clock_anchor, ClockAnchor::Taskbar);
+        assert_eq!(d.taskbar.clock_x, 50);
+        assert_eq!(d.taskbar.clock_y, 12);
+        assert_eq!(d.taskbar.clock_size, 16);
+        assert!(!d.taskbar.clock_card);
         assert_eq!(
             TaskbarSettings::preset(TaskbarPreset::Windows).position,
             TaskbarPosition::Bottom
         );
         assert_eq!(
+            TaskbarSettings::preset(TaskbarPreset::Windows).apps_placement,
+            AppsPlacement::Taskbar
+        );
+        assert_eq!(
             TaskbarSettings::preset(TaskbarPreset::Dock).position,
             TaskbarPosition::Left
+        );
+        assert_eq!(
+            TaskbarSettings::preset(TaskbarPreset::Dock).dock_position,
+            TaskbarPosition::Right
         );
         assert_eq!(
             TaskbarSettings::preset(TaskbarPreset::Compact).start_icon,
@@ -735,9 +819,27 @@ mod tests {
                 "seconds": true,
                 "glass": false,
                 "border": false,
+                "appsPlacement": "taskbar",
+                "dockPosition": "top",
+                "dockAlign": "end",
+                "clockAnchor": "free",
+                "clockX": 999,
+                "clockY": -5,
+                "clockSize": 100,
+                "clockCard": true,
                 "unknown": 1
             }
         }));
+        assert_eq!(s.taskbar.apps_placement, AppsPlacement::Taskbar);
+        assert_eq!(s.taskbar.dock_position, TaskbarPosition::Top);
+        assert_eq!(s.taskbar.dock_align, DockAlign::End);
+        assert_eq!(s.taskbar.clock_anchor, ClockAnchor::Free);
+        assert_eq!(s.taskbar.clock_x, 100);
+        assert_eq!(s.taskbar.clock_y, 0);
+        assert_eq!(s.taskbar.clock_size, 48);
+        assert!(s.taskbar.clock_card);
+        assert_eq!(s.taskbar.clock_size, 48);
+        assert!(s.taskbar.clock_card);
         assert_eq!(s.taskbar.preset, TaskbarPreset::Windows);
         assert_eq!(s.taskbar.position, TaskbarPosition::Left);
         assert_eq!(s.taskbar.size, 64);

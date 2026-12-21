@@ -519,6 +519,80 @@ pub(crate) fn en(key: &str) -> Option<&'static str> {
         "Изменения панели задач и трея сразу передаются оболочке RustonOS и сохраняются в профиль. Любая ручная правка переводит панель в режим «Свои настройки»." => {
             "Taskbar and tray changes are sent to the RustonOS shell immediately and saved to the profile. Any manual edit switches the taskbar to Custom mode."
         }
+        "Сверху, краб-«Пуск», док снизу, часы и дата в трее." => {
+            "Top, crab Start, dock at the bottom, clock and date in the tray."
+        }
+        "Снизу, приложения на панели, всё в трее как в Windows." => {
+            "Bottom, apps on the taskbar, everything in the tray like Windows."
+        }
+        "Панель слева, приложения справа вертикальным доком." => {
+            "Taskbar on the left, apps on the right as a vertical dock."
+        }
+        "В трее" => "In tray",
+        "Сверху слева" => "Top left",
+        "Сверху в центре" => "Top center",
+        "Сверху справа" => "Top right",
+        "Слева по центру" => "Middle left",
+        "В центре" => "Center",
+        "Справа по центру" => "Middle right",
+        "Снизу слева" => "Bottom left",
+        "Снизу в центре" => "Bottom center",
+        "Снизу справа" => "Bottom right",
+        "Свободно" => "Free",
+        "Полностью гибкая раскладка: панель, приложения, трей и часы в любом месте экрана." => {
+            "Fully flexible layout: taskbar, apps, tray and clock anywhere on screen."
+        }
+        "Содержимое панели задач и трей" => "Taskbar contents & tray",
+        "Где показывать приложения" => "Where to show applications",
+        "Отдельный док, прямо на панели задач или скрыть значки приложений (они останутся в меню «Пуск»)." => {
+            "A separate dock, right on the taskbar, or hide app icons (they stay in the Start menu)."
+        }
+        "Док" => "Dock",
+        "На панели" => "On taskbar",
+        "Скрыть" => "Hidden",
+        "Сторона дока" => "Dock side",
+        "Где стоит отдельный док с приложениями: верх, низ, слева или справа. Можно поставить с другой стороны от панели задач." => {
+            "Where the separate app dock sits: top, bottom, left or right. It can be on the opposite side from the taskbar."
+        }
+        "Выравнивание дока" => "Dock alignment",
+        "По краю, по центру или по другому краю рабочей стороны." => {
+            "To one edge, centered, or to the other edge of its side."
+        }
+        "По краю" => "To edge",
+        "По центру" => "Centered",
+        "По другому краю" => "To other edge",
+        "Любая комбинация." => "Any combination.",
+        "Например: панель задач сверху, приложения слева или справа, часы в центре экрана — всё задаётся независимо." => {
+            "For example: taskbar on top, apps on the left or right, clock in the center of the screen — all configured independently."
+        }
+        "Показывать часы в трее или отдельным виджетом на рабочем столе." => {
+            "Show the clock in the tray or as a separate desktop widget."
+        }
+        "Показывать секунды в часах." => "Show seconds in the clock.",
+        "Где показывать часы" => "Where to show the clock",
+        "Свободное положение по горизонтали" => {
+            "Free horizontal position"
+        }
+        "0% — левый край, 100% — правый. На рабочем столе часы можно перетаскивать мышью." => {
+            "0% is the left edge, 100% the right edge. On the desktop you can drag the clock with the mouse."
+        }
+        "Свободное положение по вертикали" => "Free vertical position",
+        "0% — верх, 100% — низ." => "0% is the top, 100% the bottom.",
+        "Размер часов" => "Clock size",
+        "Кегль часов на панели задач или на рабочем столе, 12–48 px." => {
+            "Clock font size on the taskbar or desktop, 12–48 px."
+        }
+        "Плашка под часами" => "Clock backdrop",
+        "Стеклянная подложка вокруг часов на рабочем столе. В трее не используется." => {
+            "Glass backdrop behind the desktop clock. Not used in the tray."
+        }
+        "Часы где угодно." => "Clock anywhere.",
+        "Выберите «В трее» или любое место на экране: сверху, справа, в центре, в углу. Режим «Свободно» позволяет перетаскивать часы мышью по рабочему столу." => {
+            "Choose \"In tray\" or any screen position: top, right, center, a corner. Free mode lets you drag the clock around the desktop with the mouse."
+        }
+        "Изменения панели задач, приложений, трея и часов сразу передаются оболочке RustonOS и сохраняются в профиль. Любая ручная правка переводит раскладку в режим «Свои настройки»." => {
+            "Taskbar, app, tray and clock changes are sent to the RustonOS shell immediately and saved to the profile. Any manual edit switches the layout to Custom mode."
+        }
         _ => return None,
     })
 }

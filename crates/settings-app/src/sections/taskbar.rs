@@ -1,13 +1,18 @@
 //! Раздел «Панель задач»: пресеты, положение (верх/низ/лево/право), толщина,
-//! иконка «Пуск», стекло и граница, состав панели и трей (сеть, звук, батарея,
-//! быстрые настройки, уведомления, часы, дата, секунды).
+//! иконка «Пуск», стекло и граница, состав панели, трей, отдельное размещение
+//! приложений (док на любой стороне или на самой панели) и часы в любой точке
+//! экрана (в трее, по краям, в центре или свободно с перетаскиванием).
 
 use leptos::prelude::*;
-use ruston_settings_core::settings::{StartIcon, TaskbarPosition, TaskbarPreset, TaskbarSettings};
+use ruston_settings_core::settings::{
+    AppsPlacement, ClockAnchor, DockAlign, StartIcon, TaskbarPosition, TaskbarPreset,
+    TaskbarSettings,
+};
 
 use crate::app::AppState;
 use crate::ui::{
-    card_heading, note, page_header, row, row_stack, segmented, slider, toggle, toggle_dis,
+    card_heading, note, page_header, row, row_stack, segmented, segmented_dis, slider, toggle,
+    toggle_dis,
 };
 
 fn position_name(p: TaskbarPosition) -> &'static str {
@@ -28,6 +33,56 @@ fn start_icon_name(icon: StartIcon) -> &'static str {
     }
 }
 
+fn apps_placement_name(p: AppsPlacement) -> &'static str {
+    match p {
+        AppsPlacement::Dock => "dock",
+        AppsPlacement::Taskbar => "taskbar",
+        AppsPlacement::Hidden => "hidden",
+    }
+}
+
+fn dock_align_name(a: DockAlign) -> &'static str {
+    match a {
+        DockAlign::Start => "start",
+        DockAlign::Center => "center",
+        DockAlign::End => "end",
+    }
+}
+
+fn clock_anchor_name(a: ClockAnchor) -> &'static str {
+    match a {
+        ClockAnchor::Taskbar => "taskbar",
+        ClockAnchor::TopLeft => "top-left",
+        ClockAnchor::TopCenter => "top-center",
+        ClockAnchor::TopRight => "top-right",
+        ClockAnchor::MiddleLeft => "middle-left",
+        ClockAnchor::Center => "center",
+        ClockAnchor::MiddleRight => "middle-right",
+        ClockAnchor::BottomLeft => "bottom-left",
+        ClockAnchor::BottomCenter => "bottom-center",
+        ClockAnchor::BottomRight => "bottom-right",
+        ClockAnchor::Free => "free",
+    }
+}
+
+fn position_options(tr: impl Fn(&str) -> String) -> Vec<(String, String)> {
+    vec![
+        ("top".to_owned(), tr("Сверху")),
+        ("bottom".to_owned(), tr("Снизу")),
+        ("left".to_owned(), tr("Слева")),
+        ("right".to_owned(), tr("Справа")),
+    ]
+}
+
+fn parse_position(value: &str) -> TaskbarPosition {
+    match value {
+        "bottom" => TaskbarPosition::Bottom,
+        "left" => TaskbarPosition::Left,
+        "right" => TaskbarPosition::Right,
+        _ => TaskbarPosition::Top,
+    }
+}
+
 pub fn render(state: AppState) -> AnyView {
     let tr = move |key: &str| state.tr(key);
 
@@ -35,12 +90,12 @@ pub fn render(state: AppState) -> AnyView {
         (
             TaskbarPreset::Ruston,
             tr("Ruston"),
-            tr("Сверху, краб-«Пуск», часы и дата в трее."),
+            tr("Сверху, краб-«Пуск», док снизу, часы и дата в трее."),
         ),
         (
             TaskbarPreset::Windows,
             tr("Windows"),
-            tr("Снизу, крупнее, всё в трее как в Windows."),
+            tr("Снизу, приложения на панели, всё в трее как в Windows."),
         ),
         (
             TaskbarPreset::Compact,
@@ -50,7 +105,7 @@ pub fn render(state: AppState) -> AnyView {
         (
             TaskbarPreset::Dock,
             tr("Боковая"),
-            tr("Слева вертикальной полосой, как боковой док."),
+            tr("Панель слева, приложения справа вертикальным доком."),
         ),
     ]
     .into_iter()
@@ -80,10 +135,28 @@ pub fn render(state: AppState) -> AnyView {
         let tb = state.get(|s| s.taskbar.clone());
         let position = position_name(tb.position);
         let vertical = matches!(tb.position, TaskbarPosition::Left | TaskbarPosition::Right);
+        let dock_cls = format!(
+            "tbpDock dock-{} align-{}",
+            position_name(tb.dock_position),
+            dock_align_name(tb.dock_align)
+        );
+        let apps_dots = || {
+            (0..4)
+                .map(|_| view! { <i class="tbpDot"></i> })
+                .collect_view()
+        };
+        let clock_anchor = clock_anchor_name(tb.clock_anchor);
+        let clock_style = if tb.clock_anchor == ClockAnchor::Free {
+            format!("left:{}%;top:{}%;", tb.clock_x, tb.clock_y)
+        } else {
+            String::new()
+        };
         view! {
             <div class=format!("tbp tb-{position}")>
                 <div class="tbpBar">
                     {tb.show_start.then(|| view! { <span class="tbpStart"></span> })}
+                    {(tb.apps_placement == AppsPlacement::Taskbar && !vertical)
+                        .then(|| view! { <span class="tbpApps">{apps_dots()}</span> })}
                     {(!vertical && tb.show_search)
                         .then(|| view! { <span class="tbpDot"></span> })}
                     <span class="tbpGrow"></span>
@@ -95,19 +168,68 @@ pub fn render(state: AppState) -> AnyView {
                                 {tb.show_battery.then(|| view! { <i class="tbpDot"></i> })}
                                 {tb.show_quick.then(|| view! { <i class="tbpDot"></i> })}
                                 {tb.show_notifications.then(|| view! { <i class="tbpDot"></i> })}
-                                {tb.show_clock.then(|| view! { <span class="tbpClock"></span> })}
+                                {(tb.show_clock && tb.clock_anchor == ClockAnchor::Taskbar)
+                                    .then(|| view! { <span class="tbpClock"></span> })}
                             </span>
                         }
                     })}
                 </div>
+                {(tb.apps_placement == AppsPlacement::Dock).then(|| {
+                    view! { <div class=dock_cls.clone()>{apps_dots()}</div> }
+                })}
+                {(tb.show_clock && tb.clock_anchor != ClockAnchor::Taskbar).then(|| {
+                    view! {
+                        <div class=format!("tbpClockW anchor-{clock_anchor}") style=clock_style.clone()>
+                            {tb.show_date.then(|| view! { <i></i> })}
+                            <b></b>
+                        </div>
+                    }
+                })}
             </div>
         }
     };
 
+    let anchors = [
+        (ClockAnchor::Taskbar, tr("В трее")),
+        (ClockAnchor::TopLeft, tr("Сверху слева")),
+        (ClockAnchor::TopCenter, tr("Сверху в центре")),
+        (ClockAnchor::TopRight, tr("Сверху справа")),
+        (ClockAnchor::MiddleLeft, tr("Слева по центру")),
+        (ClockAnchor::Center, tr("В центре")),
+        (ClockAnchor::MiddleRight, tr("Справа по центру")),
+        (ClockAnchor::BottomLeft, tr("Снизу слева")),
+        (ClockAnchor::BottomCenter, tr("Снизу в центре")),
+        (ClockAnchor::BottomRight, tr("Снизу справа")),
+        (ClockAnchor::Free, tr("Свободно")),
+    ];
+    let anchor_buttons = anchors
+        .into_iter()
+        .map(|(anchor, label)| {
+            view! {
+                <button
+                    type="button"
+                    class=move || {
+                        if state.get(|s| s.taskbar.clock_anchor) == anchor {
+                            "anchorBtn on"
+                        } else {
+                            "anchorBtn"
+                        }
+                    }
+                    on:click=move |_| state.upd(|s| {
+                        s.taskbar.clock_anchor = anchor;
+                        s.taskbar.preset = TaskbarPreset::Custom;
+                    })
+                >
+                    {label}
+                </button>
+            }
+        })
+        .collect_view();
+
     view! {
         {page_header(
             tr("Панель задач"),
-            tr("Вид, положение, иконка «Пуск» и трей панели задач RustonOS."),
+            tr("Полностью гибкая раскладка: панель, приложения, трей и часы в любом месте экрана."),
         )}
         <div class="card">
             {card_heading(tr("Пресеты"))}
@@ -121,19 +243,9 @@ pub fn render(state: AppState) -> AnyView {
                 tr("Верх, низ, левая или правая сторона экрана."),
                 segmented(
                     move || position_name(state.get(|s| s.taskbar.position)).to_owned(),
-                    vec![
-                        ("top".to_owned(), tr("Сверху")),
-                        ("bottom".to_owned(), tr("Снизу")),
-                        ("left".to_owned(), tr("Слева")),
-                        ("right".to_owned(), tr("Справа")),
-                    ],
+                    position_options(tr),
                     move |value| {
-                        let position = match value.as_str() {
-                            "bottom" => TaskbarPosition::Bottom,
-                            "left" => TaskbarPosition::Left,
-                            "right" => TaskbarPosition::Right,
-                            _ => TaskbarPosition::Top,
-                        };
+                        let position = parse_position(&value);
                         state.upd(|s| {
                             s.taskbar.position = position;
                             s.taskbar.preset = TaskbarPreset::Custom;
@@ -211,7 +323,7 @@ pub fn render(state: AppState) -> AnyView {
             )}
         </div>
         <div class="card">
-            {card_heading(tr("Содержимое панели задач"))}
+            {card_heading(tr("Содержимое панели задач и трей"))}
             {row(
                 tr("Кнопка «Пуск»"),
                 tr("Показывать кнопку «Пуск» в углу панели задач."),
@@ -305,12 +417,85 @@ pub fn render(state: AppState) -> AnyView {
                     }),
                 ),
             )}
+        </div>
+        <div class="card">
+            {card_heading(tr("Приложения"))}
+            {row_stack(
+                tr("Где показывать приложения"),
+                tr("Отдельный док, прямо на панели задач или скрыть значки приложений (они останутся в меню «Пуск»)."),
+                segmented(
+                    move || apps_placement_name(state.get(|s| s.taskbar.apps_placement)).to_owned(),
+                    vec![
+                        ("dock".to_owned(), tr("Док")),
+                        ("taskbar".to_owned(), tr("На панели")),
+                        ("hidden".to_owned(), tr("Скрыть")),
+                    ],
+                    move |value| {
+                        let placement = match value.as_str() {
+                            "taskbar" => AppsPlacement::Taskbar,
+                            "hidden" => AppsPlacement::Hidden,
+                            _ => AppsPlacement::Dock,
+                        };
+                        state.upd(|s| {
+                            s.taskbar.apps_placement = placement;
+                            s.taskbar.preset = TaskbarPreset::Custom;
+                        });
+                    },
+                ),
+            )}
+            {row(
+                tr("Сторона дока"),
+                tr("Где стоит отдельный док с приложениями: верх, низ, слева или справа. Можно поставить с другой стороны от панели задач."),
+                segmented_dis(
+                    move || position_name(state.get(|s| s.taskbar.dock_position)).to_owned(),
+                    position_options(tr),
+                    move || state.get(|s| s.taskbar.apps_placement) != AppsPlacement::Dock,
+                    move |value| {
+                        let position = parse_position(&value);
+                        state.upd(|s| {
+                            s.taskbar.dock_position = position;
+                            s.taskbar.preset = TaskbarPreset::Custom;
+                        });
+                    },
+                ),
+            )}
+            {row(
+                tr("Выравнивание дока"),
+                tr("По краю, по центру или по другому краю рабочей стороны."),
+                segmented_dis(
+                    move || dock_align_name(state.get(|s| s.taskbar.dock_align)).to_owned(),
+                    vec![
+                        ("start".to_owned(), tr("По краю")),
+                        ("center".to_owned(), tr("По центру")),
+                        ("end".to_owned(), tr("По другому краю")),
+                    ],
+                    move || state.get(|s| s.taskbar.apps_placement) != AppsPlacement::Dock,
+                    move |value| {
+                        let align = match value.as_str() {
+                            "start" => DockAlign::Start,
+                            "end" => DockAlign::End,
+                            _ => DockAlign::Center,
+                        };
+                        state.upd(|s| {
+                            s.taskbar.dock_align = align;
+                            s.taskbar.preset = TaskbarPreset::Custom;
+                        });
+                    },
+                ),
+            )}
+            {note(
+                "layout-grid",
+                Some(tr("Любая комбинация.")),
+                tr("Например: панель задач сверху, приложения слева или справа, часы в центре экрана — всё задаётся независимо."),
+            )}
+        </div>
+        <div class="card">
+            {card_heading(tr("Часы"))}
             {row(
                 tr("Часы"),
-                tr("Текущее время в трее."),
-                toggle_dis(
+                tr("Показывать часы в трее или отдельным виджетом на рабочем столе."),
+                toggle(
                     move || state.get(|s| s.taskbar.show_clock),
-                    move || !state.get(|s| s.taskbar.show_tray),
                     move |v| state.upd(|s| {
                         s.taskbar.show_clock = v;
                         s.taskbar.preset = TaskbarPreset::Custom;
@@ -322,10 +507,7 @@ pub fn render(state: AppState) -> AnyView {
                 tr("День недели, число и месяц рядом с часами."),
                 toggle_dis(
                     move || state.get(|s| s.taskbar.show_date),
-                    move || {
-                        !state.get(|s| s.taskbar.show_tray)
-                            || !state.get(|s| s.taskbar.show_clock)
-                    },
+                    move || !state.get(|s| s.taskbar.show_clock),
                     move |v| state.upd(|s| {
                         s.taskbar.show_date = v;
                         s.taskbar.preset = TaskbarPreset::Custom;
@@ -334,24 +516,110 @@ pub fn render(state: AppState) -> AnyView {
             )}
             {row(
                 tr("Секунды"),
-                tr("Показывать секунды в часах на панели задач."),
+                tr("Показывать секунды в часах."),
                 toggle_dis(
                     move || state.get(|s| s.taskbar.seconds),
-                    move || {
-                        !state.get(|s| s.taskbar.show_tray)
-                            || !state.get(|s| s.taskbar.show_clock)
-                    },
+                    move || !state.get(|s| s.taskbar.show_clock),
                     move |v| state.upd(|s| {
                         s.taskbar.seconds = v;
                         s.taskbar.preset = TaskbarPreset::Custom;
                     }),
                 ),
             )}
+            <div class="block">
+                <div class="blockTitle">{tr("Где показывать часы")}</div>
+                <div class="anchorGrid">{anchor_buttons}</div>
+            </div>
+            {move || {
+                (state.get(|s| s.taskbar.clock_anchor) == ClockAnchor::Free).then(|| {
+                    view! {
+                        {row_stack(
+                            tr("Свободное положение по горизонтали"),
+                            tr("0% — левый край, 100% — правый. На рабочем столе часы можно перетаскивать мышью."),
+                            view! {
+                                <div class="sliderWithValue">
+                                    {slider(
+                                        move || state.get(|s| s.taskbar.clock_x),
+                                        0,
+                                        100,
+                                        1,
+                                        tr("Свободное положение по горизонтали"),
+                                        move |v| state.upd(|s| {
+                                            s.taskbar.clock_x = v.clamp(0, 100);
+                                            s.taskbar.preset = TaskbarPreset::Custom;
+                                        }),
+                                    )}
+                                    <span>{move || format!("{}%", state.get(|s| s.taskbar.clock_x))}</span>
+                                </div>
+                            }
+                            .into_any(),
+                        )}
+                        {row_stack(
+                            tr("Свободное положение по вертикали"),
+                            tr("0% — верх, 100% — низ."),
+                            view! {
+                                <div class="sliderWithValue">
+                                    {slider(
+                                        move || state.get(|s| s.taskbar.clock_y),
+                                        0,
+                                        100,
+                                        1,
+                                        tr("Свободное положение по вертикали"),
+                                        move |v| state.upd(|s| {
+                                            s.taskbar.clock_y = v.clamp(0, 100);
+                                            s.taskbar.preset = TaskbarPreset::Custom;
+                                        }),
+                                    )}
+                                    <span>{move || format!("{}%", state.get(|s| s.taskbar.clock_y))}</span>
+                                </div>
+                            }
+                            .into_any(),
+                        )}
+                    }
+                })
+            }}
+            {row_stack(
+                tr("Размер часов"),
+                tr("Кегль часов на панели задач или на рабочем столе, 12–48 px."),
+                view! {
+                    <div class="sliderWithValue">
+                        {slider(
+                            move || state.get(|s| s.taskbar.clock_size),
+                            12,
+                            48,
+                            1,
+                            tr("Размер часов"),
+                            move |v| state.upd(|s| {
+                                s.taskbar.clock_size = v.clamp(12, 48);
+                                s.taskbar.preset = TaskbarPreset::Custom;
+                            }),
+                        )}
+                        <span>{move || format!("{} px", state.get(|s| s.taskbar.clock_size))}</span>
+                    </div>
+                }
+                .into_any(),
+            )}
+            {row(
+                tr("Плашка под часами"),
+                tr("Стеклянная подложка вокруг часов на рабочем столе. В трее не используется."),
+                toggle(
+                    move || state.get(|s| s.taskbar.clock_card),
+                    move |v| state.upd(|s| {
+                        s.taskbar.clock_card = v;
+                        s.taskbar.preset = TaskbarPreset::Custom;
+                    }),
+                ),
+            )}
+            {note(
+                "clock",
+                Some(tr("Часы где угодно.")),
+                tr("Выберите «В трее» или любое место на экране: сверху, справа, в центре, в углу. Режим «Свободно» позволяет перетаскивать часы мышью по рабочему столу."),
+            )}
         </div>
         {note(
             "panel-bottom",
             Some(tr("Применяется сразу.")),
-            tr("Изменения панели задач и трея сразу передаются оболочке RustonOS и сохраняются в профиль. Любая ручная правка переводит панель в режим «Свои настройки»."),
+            tr("Изменения панели задач, приложений, трея и часов сразу передаются оболочке RustonOS и сохраняются в профиль. Любая ручная правка переводит раскладку в режим «Свои настройки»."),
         )}
     }
     .into_any()
