@@ -433,6 +433,92 @@ pub(crate) fn en(key: &str) -> Option<&'static str> {
         }
         "Не запускать при входе" => "Do not start on sign-in",
         "Запускать при входе" => "Start on sign-in",
+        "Панель задач" => "Taskbar",
+        "Вид, положение, иконка «Пуск» и трей панели задач RustonOS." => {
+            "Look, position, Start icon and tray of the RustonOS taskbar."
+        }
+        "Пресеты" => "Presets",
+        "Ruston" => "Ruston",
+        "Сверху, краб-«Пуск», часы и дата в трее." => {
+            "Top, crab Start, clock and date in the tray."
+        }
+        "Windows" => "Windows",
+        "Снизу, крупнее, всё в трее как в Windows." => {
+            "Bottom, larger, everything in the tray like Windows."
+        }
+        "Компактная" => "Compact",
+        "Тонкая, сверху, только часы и минимум значков." => {
+            "Slim, top, clock only and minimal icons."
+        }
+        "Боковая" => "Side dock",
+        "Слева вертикальной полосой, как боковой док." => {
+            "Left vertical strip, like a side dock."
+        }
+        "Положение панели задач" => "Taskbar position",
+        "Верх, низ, левая или правая сторона экрана." => {
+            "Top, bottom, left or right side of the screen."
+        }
+        "Сверху" => "Top",
+        "Снизу" => "Bottom",
+        "Слева" => "Left",
+        "Справа" => "Right",
+        "Толщина панели" => "Taskbar thickness",
+        "Высота для верхней/нижней и ширина для боковой панели, 32–64 px." => {
+            "Height for top/bottom and width for side taskbar, 32–64 px."
+        }
+        "Иконка «Пуск»" => "Start icon",
+        "Что стоит в углу панели задач вместо кнопки «Пуск»." => {
+            "What sits in the taskbar corner as the Start button."
+        }
+        "Краб" => "Crab",
+        "Шестерёнка" => "Gear",
+        "Звезда" => "Star",
+        "Сетка" => "Grid",
+        "Стеклянный фон" => "Glass background",
+        "Полупрозрачный размытый фон панели. Выключите для плотной подложки." => {
+            "Translucent blurred taskbar background. Turn off for a solid surface."
+        }
+        "Граница панели" => "Taskbar border",
+        "Тонкая линия-разделитель по краю панели задач." => {
+            "Thin divider line along the taskbar edge."
+        }
+        "Содержимое панели задач" => "Taskbar contents",
+        "Кнопка «Пуск»" => "Start button",
+        "Показывать кнопку «Пуск» в углу панели задач." => {
+            "Show the Start button in the taskbar corner."
+        }
+        "Поиск" => "Search",
+        "Значок лупы на панели задач." => "Magnifier icon on the taskbar.",
+        "Трей на панели задач" => "Taskbar tray",
+        "Область уведомлений: значки состояния и часы. Если выключить, трей скрывается целиком." => {
+            "Notification area: status icons and clock. When off, the whole tray is hidden."
+        }
+        "Значок сети" => "Network icon",
+        "Wi-Fi / сеть в трее." => "Wi-Fi / network in the tray.",
+        "Значок звука" => "Volume icon",
+        "Громкость в трее." => "Volume in the tray.",
+        "Батарея" => "Battery",
+        "Индикатор заряда в трее." => "Battery level indicator in the tray.",
+        "Быстрые настройки" => "Quick settings",
+        "Кнопка ползунков в трее: громкость, яркость, тема." => {
+            "Sliders button in the tray: volume, brightness, theme."
+        }
+        "Колокольчик с центром уведомлений в трее." => {
+            "Bell with the notification center in the tray."
+        }
+        "Часы" => "Clock",
+        "Текущее время в трее." => "Current time in the tray.",
+        "День недели, число и месяц рядом с часами." => {
+            "Weekday, day and month next to the clock."
+        }
+        "Секунды" => "Seconds",
+        "Показывать секунды в часах на панели задач." => {
+            "Show seconds in the taskbar clock."
+        }
+        "Применяется сразу." => "Applied instantly.",
+        "Изменения панели задач и трея сразу передаются оболочке RustonOS и сохраняются в профиль. Любая ручная правка переводит панель в режим «Свои настройки»." => {
+            "Taskbar and tray changes are sent to the RustonOS shell immediately and saved to the profile. Any manual edit switches the taskbar to Custom mode."
+        }
         _ => return None,
     })
 }

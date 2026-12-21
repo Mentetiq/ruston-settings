@@ -11,6 +11,9 @@ fn body(name: &str) -> &'static str {
         "layout-grid" => {
             "<rect x='3' y='3' width='7' height='7' rx='1'/><rect x='14' y='3' width='7' height='7' rx='1'/><rect x='3' y='14' width='7' height='7' rx='1'/><rect x='14' y='14' width='7' height='7' rx='1'/>"
         }
+        "panel-bottom" => {
+            "<rect x='3' y='3' width='18' height='18' rx='2'/><path d='M3 15h18'/><path d='M7 18h.01M11 18h.01'/>"
+        }
         "monitor" => "<rect x='2' y='3' width='20' height='14' rx='2'/><path d='M8 21h8M12 17v4'/>",
         "volume" => {
             "<path d='M11 5 6 9H2v6h4l5 4z'/><path d='M15.5 8.5a5 5 0 0 1 0 7'/><path d='M18.5 5.5a9 9 0 0 1 0 13'/>"

@@ -3,6 +3,7 @@ pub mod applications;
 pub mod language;
 pub mod service;
 pub mod system;
+pub mod taskbar;
 
 use leptos::prelude::AnyView;
 
@@ -12,6 +13,7 @@ pub fn render(state: AppState, section: SectionId) -> AnyView {
     match section {
         SectionId::Appearance => appearance::render(state),
         SectionId::Desktop => system::desktop(state),
+        SectionId::Taskbar => taskbar::render(state),
         SectionId::Display => system::display(state),
         SectionId::Sound => system::sound(state),
         SectionId::Language => language::render(state),

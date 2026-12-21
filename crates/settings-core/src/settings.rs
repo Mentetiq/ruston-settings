@@ -203,6 +203,118 @@ impl Default for DesktopSettings {
     }
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "lowercase")]
+pub enum TaskbarPosition {
+    #[default]
+    Top,
+    Bottom,
+    Left,
+    Right,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "lowercase")]
+pub enum TaskbarPreset {
+    #[default]
+    Ruston,
+    Windows,
+    Compact,
+    Dock,
+    Custom,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "lowercase")]
+pub enum StartIcon {
+    #[default]
+    Crab,
+    Gear,
+    Star,
+    Grid,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct TaskbarSettings {
+    pub preset: TaskbarPreset,
+    pub position: TaskbarPosition,
+    pub size: i32,
+    pub start_icon: StartIcon,
+    pub show_start: bool,
+    pub show_search: bool,
+    pub show_tray: bool,
+    pub show_network: bool,
+    pub show_volume: bool,
+    pub show_battery: bool,
+    pub show_quick: bool,
+    pub show_notifications: bool,
+    pub show_clock: bool,
+    pub show_date: bool,
+    pub seconds: bool,
+    pub glass: bool,
+    pub border: bool,
+}
+
+impl Default for TaskbarSettings {
+    fn default() -> Self {
+        Self {
+            preset: TaskbarPreset::Ruston,
+            position: TaskbarPosition::Top,
+            size: 40,
+            start_icon: StartIcon::Crab,
+            show_start: true,
+            show_search: true,
+            show_tray: true,
+            show_network: true,
+            show_volume: true,
+            show_battery: true,
+            show_quick: true,
+            show_notifications: true,
+            show_clock: true,
+            show_date: true,
+            seconds: false,
+            glass: true,
+            border: true,
+        }
+    }
+}
+
+impl TaskbarSettings {
+    /// Готовые варианты панели задач («на вкус»). Пользовательские правки
+    /// помечаются как `TaskbarPreset::Custom`.
+    #[must_use]
+    pub fn preset(preset: TaskbarPreset) -> Self {
+        let base = Self::default();
+        match preset {
+            TaskbarPreset::Ruston | TaskbarPreset::Custom => base,
+            TaskbarPreset::Windows => Self {
+                preset: TaskbarPreset::Windows,
+                position: TaskbarPosition::Bottom,
+                size: 44,
+                ..base
+            },
+            TaskbarPreset::Compact => Self {
+                preset: TaskbarPreset::Compact,
+                size: 34,
+                start_icon: StartIcon::Gear,
+                show_search: false,
+                show_battery: false,
+                show_notifications: false,
+                show_date: false,
+                ..base
+            },
+            TaskbarPreset::Dock => Self {
+                preset: TaskbarPreset::Dock,
+                position: TaskbarPosition::Left,
+                size: 52,
+                show_date: false,
+                ..base
+            },
+        }
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct SoundSettings {
@@ -335,6 +447,7 @@ pub struct Settings {
     pub region: RegionSettings,
     pub appearance: AppearanceSettings,
     pub desktop: DesktopSettings,
+    pub taskbar: TaskbarSettings,
     pub sound: SoundSettings,
     pub display: DisplaySettings,
     pub notifications: NotificationSettings,
@@ -351,6 +464,7 @@ impl Default for Settings {
             region: RegionSettings::default(),
             appearance: AppearanceSettings::default(),
             desktop: DesktopSettings::default(),
+            taskbar: TaskbarSettings::default(),
             sound: SoundSettings::default(),
             display: DisplaySettings::default(),
             notifications: NotificationSettings::default(),
@@ -413,6 +527,36 @@ fn list_of(map: Option<&Map<String, Value>>, key: &str, fallback: &[String]) -> 
     out
 }
 
+fn taskbar_from_map(tb: Option<&Map<String, Value>>) -> TaskbarSettings {
+    let d = TaskbarSettings::default();
+    TaskbarSettings {
+        preset: enum_of(tb, "preset"),
+        position: enum_of(tb, "position"),
+        size: num_of(tb, "size", d.size, 32, 64),
+        start_icon: enum_of(tb, "startIcon"),
+        show_start: bool_of(tb, "showStart", d.show_start),
+        show_search: bool_of(tb, "showSearch", d.show_search),
+        show_tray: bool_of(tb, "showTray", d.show_tray),
+        show_network: bool_of(tb, "showNetwork", d.show_network),
+        show_volume: bool_of(tb, "showVolume", d.show_volume),
+        show_battery: bool_of(tb, "showBattery", d.show_battery),
+        show_quick: bool_of(tb, "showQuick", d.show_quick),
+        show_notifications: bool_of(tb, "showNotifications", d.show_notifications),
+        show_clock: bool_of(tb, "showClock", d.show_clock),
+        show_date: bool_of(tb, "showDate", d.show_date),
+        seconds: bool_of(tb, "seconds", d.seconds),
+        glass: bool_of(tb, "glass", d.glass),
+        border: bool_of(tb, "border", d.border),
+    }
+}
+
+/// Санитизация только секции `taskbar` (используется мостом RustonOS,
+/// когда оболочка присылает частичное обновление панели задач).
+#[must_use]
+pub fn sanitize_taskbar(raw: Option<&Value>) -> TaskbarSettings {
+    taskbar_from_map(raw.and_then(Value::as_object))
+}
+
 /// Приводит произвольный JSON к валидным настройкам: неизвестные поля
 /// отбрасываются, числа зажимаются, перечисления проверяются по списку.
 #[must_use]
@@ -425,6 +569,7 @@ pub fn sanitize(raw: &Value) -> Settings {
 
     let a = sec("appearance");
     let desk = sec("desktop");
+    let tb = sec("taskbar");
     let snd = sec("sound");
     let dsp = sec("display");
     let ntf = sec("notifications");
@@ -487,6 +632,7 @@ pub fn sanitize(raw: &Value) -> Settings {
             remember_windows: bool_of(desk, "rememberWindows", dd.remember_windows),
             window_animations: bool_of(desk, "windowAnimations", dd.window_animations),
         },
+        taskbar: taskbar_from_map(tb),
         sound: SoundSettings {
             volume: num_of(snd, "volume", ds.volume, 0, 100),
             muted: bool_of(snd, "muted", ds.muted),
@@ -555,6 +701,62 @@ mod tests {
         assert!(d.apps.disabled.is_empty());
         assert_eq!(d.date_time.format, ClockFormat::H24);
         assert_eq!(d.privacy.clipboard_limit, 80);
+        assert_eq!(d.taskbar.preset, TaskbarPreset::Ruston);
+        assert_eq!(d.taskbar.position, TaskbarPosition::Top);
+        assert_eq!(d.taskbar.size, 40);
+        assert_eq!(d.taskbar.start_icon, StartIcon::Crab);
+        assert!(d.taskbar.show_tray && d.taskbar.show_clock && d.taskbar.show_date);
+        assert!(!d.taskbar.seconds);
+        assert_eq!(
+            TaskbarSettings::preset(TaskbarPreset::Windows).position,
+            TaskbarPosition::Bottom
+        );
+        assert_eq!(
+            TaskbarSettings::preset(TaskbarPreset::Dock).position,
+            TaskbarPosition::Left
+        );
+        assert_eq!(
+            TaskbarSettings::preset(TaskbarPreset::Compact).start_icon,
+            StartIcon::Gear
+        );
+    }
+
+    #[test]
+    fn taskbar_sanitize_clamps_and_keeps_toggles() {
+        let s = sanitize(&json!({
+            "taskbar": {
+                "preset": "windows",
+                "position": "left",
+                "size": 999,
+                "startIcon": "rocket",
+                "showStart": false,
+                "showTray": false,
+                "showClock": "no",
+                "seconds": true,
+                "glass": false,
+                "border": false,
+                "unknown": 1
+            }
+        }));
+        assert_eq!(s.taskbar.preset, TaskbarPreset::Windows);
+        assert_eq!(s.taskbar.position, TaskbarPosition::Left);
+        assert_eq!(s.taskbar.size, 64);
+        assert_eq!(s.taskbar.start_icon, StartIcon::Crab);
+        assert!(!s.taskbar.show_start);
+        assert!(!s.taskbar.show_tray);
+        assert!(s.taskbar.show_clock);
+        assert!(s.taskbar.seconds);
+        assert!(!s.taskbar.glass && !s.taskbar.border);
+
+        let partial = sanitize_taskbar(Some(&json!({ "position": "right", "size": 10 })));
+        assert_eq!(partial.position, TaskbarPosition::Right);
+        assert_eq!(partial.size, 32);
+        assert_eq!(partial.preset, TaskbarPreset::Ruston);
+        assert_eq!(sanitize_taskbar(None), TaskbarSettings::default());
+
+        let value = serde_json::to_value(&s).expect("serialize");
+        assert_eq!(value["taskbar"]["showStart"], false);
+        assert_eq!(s, sanitize(&value));
     }
 
     #[test]

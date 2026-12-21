@@ -18,6 +18,7 @@ use crate::sections;
 pub enum SectionId {
     Appearance,
     Desktop,
+    Taskbar,
     Display,
     Sound,
     Language,
@@ -87,9 +88,11 @@ impl AppState {
         }
     }
 
-    /// Текущее значение без подписки на изменения (для обработчиков и `tr`).
+    /// Чтение настроек с подпиской: реактивные замыкания разделов
+    /// (классы кнопок, значения переключателей, предпросмотры) обновляются
+    /// сразу после `upd`, в том числе в отдельном exe без моста RustonOS.
     pub fn get<T>(self, f: impl FnOnce(&Settings) -> T) -> T {
-        self.settings.with_untracked(f)
+        self.settings.with(f)
     }
 
     /// Изменить настройки в реактивном месте (чтение `settings` подписывает).
@@ -298,6 +301,9 @@ impl AppState {
             if let Some(v) = payload.get("brightness").and_then(Value::as_f64) {
                 s.display.brightness = v.round().clamp(20.0, 100.0) as i32;
             }
+            if let Some(taskbar) = payload.get("taskbar") {
+                s.taskbar = ruston_settings_core::sanitize_taskbar(Some(taskbar));
+            }
             if let Some(zone) = payload.get("clockZone") {
                 if let Some(id) = zone.as_str().filter(|id| !id.is_empty()) {
                     if let Some(city) = city_by_id(id) {
@@ -328,6 +334,7 @@ fn build_host_payload(s: &Settings) -> Value {
         "iconSize": s.appearance.icon_size,
         "volume": s.sound.volume,
         "brightness": s.display.brightness,
+        "taskbar": s.taskbar,
         "clockZone": if s.region.city.is_empty() { Value::Null } else { Value::String(s.region.city.clone()) },
     })
 }
@@ -370,6 +377,12 @@ const NAV: [(&str, &[NavItem]); 3] = [
                 label: "Рабочий стол",
                 icon: "layout-grid",
                 keywords: "столы рабочие столы окна док desktop workspaces",
+            },
+            NavItem {
+                id: SectionId::Taskbar,
+                label: "Панель задач",
+                icon: "panel-bottom",
+                keywords: "панель задач трей пуск start иконка позиция верх низ лево право док панель уведомлений taskbar tray dock",
             },
             NavItem {
                 id: SectionId::Display,
