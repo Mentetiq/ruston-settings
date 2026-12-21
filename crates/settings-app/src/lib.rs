@@ -3,6 +3,7 @@
 
 mod app;
 mod bridge;
+mod fields;
 mod icons;
 mod sections;
 mod ui;

@@ -1,4 +1,4 @@
-﻿//! Разделы «О системе» и «Резервная копия».
+//! Разделы «О системе» и «Резервная копия».
 
 use leptos::prelude::*;
 use ruston_settings_core::settings::Settings;
@@ -7,6 +7,7 @@ use wasm_bindgen_futures::spawn_local;
 use crate::app::AppState;
 use crate::bridge;
 use crate::icons::Icon;
+use crate::sections::extra::backup_settings;
 use crate::ui::{page_header, row};
 
 pub fn about(state: AppState) -> AnyView {
@@ -172,6 +173,7 @@ pub fn backup(state: AppState) -> AnyView {
             tr("Резервная копия"),
             tr("Экспорт, импорт и сброс настроек RustonOS."),
         )}
+        {backup_settings(state)}
         <div class="card">
             {row(
                 tr("Экспорт настроек"),

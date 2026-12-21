@@ -1,12 +1,16 @@
-﻿//! Раздел «Внешний вид»: тема, акцент, обои (включая свои), живые обои,
+//! Раздел «Внешний вид»: тема, акцент, обои (включая свои), живые обои,
 //! размер значков, шрифты (включая загруженный пользователем), интерфейс.
 
 use leptos::prelude::*;
-use ruston_settings_core::settings::{FontFamily, LetterSpacing, Theme};
+use ruston_settings_core::settings::{
+    AccentMode, Density, FontFamily, IconShape, LetterSpacing, Theme, TitlebarButtons,
+    TitlebarStyle, WallpaperFit, WindowOpenStyle,
+};
 use wasm_bindgen_futures::spawn_local;
 
 use crate::app::{ACCENTS, AppState, WALLPAPER_KEYS};
 use crate::bridge;
+use crate::fields::{choice, flag, range, text_field};
 use crate::icons::Icon;
 use crate::ui::{card_heading, page_header, row, row_stack, segmented, slider, toggle};
 
@@ -582,6 +586,209 @@ pub fn render(state: AppState) -> AnyView {
                     move |v| state.upd(|s| s.appearance.compact = v),
                 ),
             )}
+
+        <div class="card">
+            {card_heading(tr("Тема и акцент"))}
+            {choice(
+                state,
+                tr("Источник акцента"),
+                tr("Готовые пресеты, свой HEX-цвет или авто-акцент по оттенку обоев."),
+                |s| match s.appearance.accent_mode {
+                    AccentMode::Preset => "preset",
+                    AccentMode::Custom => "custom",
+                    AccentMode::Auto => "auto",
+                }
+                .to_owned(),
+                vec![
+                    ("preset".to_owned(), tr("Пресеты")),
+                    ("custom".to_owned(), tr("Свой цвет")),
+                    ("auto".to_owned(), tr("Из обоев")),
+                ],
+                |s, v| {
+                    s.appearance.accent_mode = match v.as_str() {
+                        "custom" => AccentMode::Custom,
+                        "auto" => AccentMode::Auto,
+                        _ => AccentMode::Preset,
+                    };
+                },
+            )}
+            {text_field(
+                state,
+                tr("Свой цвет акцента"),
+                tr("HEX-цвет, например #ffa476, #72d9ff или #d7a1ff."),
+                |s| s.appearance.accent_custom.clone(),
+                "#ffa476",
+                |s, v| s.appearance.accent_custom = v,
+            )}
+        </div>
+        <div class="card">
+            {card_heading(tr("Окна и эффекты"))}
+            {range(state, tr("Скругление углов"), tr("Радиус стеклянных панелей и окон, 0–28 px."), |s| s.appearance.radius, 0, 28, 1, " px", |s, v| s.appearance.radius = v)}
+            {range(state, tr("Сила размытия"), tr("Размытие заднего плана панелей, 0–40 px."), |s| s.appearance.blur, 0, 40, 1, " px", |s, v| s.appearance.blur = v)}
+            {range(state, tr("Прозрачность панелей"), tr("Насыщенность стеклянной подложки, 40–100 %."), |s| s.appearance.opacity, 40, 100, 1, "%", |s, v| s.appearance.opacity = v)}
+            {choice(
+                state,
+                tr("Плотность интерфейса"),
+                tr("Компактнее, обычно или просторнее."),
+                |s| match s.appearance.density {
+                    Density::Compact => "compact",
+                    Density::Normal => "normal",
+                    Density::Spacious => "spacious",
+                }
+                .to_owned(),
+                vec![
+                    ("compact".to_owned(), tr("Компактно")),
+                    ("normal".to_owned(), tr("Обычно")),
+                    ("spacious".to_owned(), tr("Просторно")),
+                ],
+                |s, v| {
+                    s.appearance.density = match v.as_str() {
+                        "compact" => Density::Compact,
+                        "spacious" => Density::Spacious,
+                        _ => Density::Normal,
+                    };
+                },
+            )}
+            {range(state, tr("Скорость анимаций"), tr("100 % — обычная, 50 % — быстрее, 200 % — медленнее."), |s| s.appearance.animation_speed, 50, 200, 10, "%", |s, v| s.appearance.animation_speed = v)}
+            {choice(
+                state,
+                tr("Появление окон"),
+                tr("Как окна открываются."),
+                |s| match s.appearance.window_open_style {
+                    WindowOpenStyle::Fade => "fade",
+                    WindowOpenStyle::Scale => "scale",
+                    WindowOpenStyle::Slide => "slide",
+                }
+                .to_owned(),
+                vec![
+                    ("scale".to_owned(), tr("Масштаб")),
+                    ("fade".to_owned(), tr("Плавно")),
+                    ("slide".to_owned(), tr("Сдвиг")),
+                ],
+                |s, v| {
+                    s.appearance.window_open_style = match v.as_str() {
+                        "fade" => WindowOpenStyle::Fade,
+                        "slide" => WindowOpenStyle::Slide,
+                        _ => WindowOpenStyle::Scale,
+                    };
+                },
+            )}
+            {range(state, tr("Неактивные окна"), tr("Непрозрачность неактивных окон, 30–100 %."), |s| s.appearance.inactive_opacity, 30, 100, 5, "%", |s, v| s.appearance.inactive_opacity = v)}
+            {choice(
+                state,
+                tr("Заголовок окна"),
+                tr("Полный, компактный или минимальный заголовок."),
+                |s| match s.appearance.titlebar_style {
+                    TitlebarStyle::Full => "full",
+                    TitlebarStyle::Compact => "compact",
+                    TitlebarStyle::Minimal => "minimal",
+                }
+                .to_owned(),
+                vec![
+                    ("full".to_owned(), tr("Полный")),
+                    ("compact".to_owned(), tr("Компактный")),
+                    ("minimal".to_owned(), tr("Минимальный")),
+                ],
+                |s, v| {
+                    s.appearance.titlebar_style = match v.as_str() {
+                        "compact" => TitlebarStyle::Compact,
+                        "minimal" => TitlebarStyle::Minimal,
+                        _ => TitlebarStyle::Full,
+                    };
+                },
+            )}
+            {choice(
+                state,
+                tr("Кнопки окна"),
+                tr("С какой стороны расположены свернуть / развернуть / закрыть."),
+                |s| match s.appearance.titlebar_buttons {
+                    TitlebarButtons::Left => "left",
+                    TitlebarButtons::Right => "right",
+                }
+                .to_owned(),
+                vec![
+                    ("right".to_owned(), tr("Справа")),
+                    ("left".to_owned(), tr("Слева")),
+                ],
+                |s, v| {
+                    s.appearance.titlebar_buttons = if v == "left" {
+                        TitlebarButtons::Left
+                    } else {
+                        TitlebarButtons::Right
+                    };
+                },
+            )}
+        </div>
+        <div class="card">
+            {card_heading(tr("Обои и иконки"))}
+            {choice(
+                state,
+                tr("Вписывание обоев"),
+                tr("Заполнить, вписать, плитка или по центру."),
+                |s| match s.appearance.wallpaper_fit {
+                    WallpaperFit::Cover => "cover",
+                    WallpaperFit::Contain => "contain",
+                    WallpaperFit::Tile => "tile",
+                    WallpaperFit::Center => "center",
+                }
+                .to_owned(),
+                vec![
+                    ("cover".to_owned(), tr("Заполнить")),
+                    ("contain".to_owned(), tr("Вписать")),
+                    ("tile".to_owned(), tr("Плитка")),
+                    ("center".to_owned(), tr("По центру")),
+                ],
+                |s, v| {
+                    s.appearance.wallpaper_fit = match v.as_str() {
+                        "contain" => WallpaperFit::Contain,
+                        "tile" => WallpaperFit::Tile,
+                        "center" => WallpaperFit::Center,
+                        _ => WallpaperFit::Cover,
+                    };
+                },
+            )}
+            {range(state, tr("Затемнение обоев"), tr("0–70 %."), |s| s.appearance.wallpaper_dim, 0, 70, 5, "%", |s, v| s.appearance.wallpaper_dim = v)}
+            {range(state, tr("Размытие обоев"), tr("0–20 px."), |s| s.appearance.wallpaper_blur, 0, 20, 1, " px", |s, v| s.appearance.wallpaper_blur = v)}
+            {range(state, tr("Виньетка"), tr("Затемнение краёв рабочего стола, 0–80 %."), |s| s.appearance.wallpaper_vignette, 0, 80, 5, "%", |s, v| s.appearance.wallpaper_vignette = v)}
+            {flag(state, tr("Слайдшоу обоев"), tr("Периодически менять обои из набора."), |s| s.appearance.wallpaper_slideshow, |s, v| s.appearance.wallpaper_slideshow = v)}
+            {choice(
+                state,
+                tr("Интервал слайдшоу"),
+                tr("Как часто менять обои."),
+                |s| s.appearance.wallpaper_interval.to_string(),
+                vec![
+                    ("5".to_owned(), "5 мин".to_owned()),
+                    ("15".to_owned(), "15 мин".to_owned()),
+                    ("30".to_owned(), "30 мин".to_owned()),
+                    ("60".to_owned(), "60 мин".to_owned()),
+                    ("180".to_owned(), "3 ч".to_owned()),
+                ],
+                |s, v| s.appearance.wallpaper_interval = v.parse().unwrap_or(30),
+            )}
+            {choice(
+                state,
+                tr("Форма иконок"),
+                tr("Сквиркл, круг или квадрат."),
+                |s| match s.appearance.icon_shape {
+                    IconShape::Squircle => "squircle",
+                    IconShape::Circle => "circle",
+                    IconShape::Square => "square",
+                }
+                .to_owned(),
+                vec![
+                    ("squircle".to_owned(), tr("Сквиркл")),
+                    ("circle".to_owned(), tr("Круг")),
+                    ("square".to_owned(), tr("Квадрат")),
+                ],
+                |s, v| {
+                    s.appearance.icon_shape = match v.as_str() {
+                        "circle" => IconShape::Circle,
+                        "square" => IconShape::Square,
+                        _ => IconShape::Squircle,
+                    };
+                },
+            )}
+        </div>
         </div>
     }
     .into_any()

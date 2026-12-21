@@ -5,11 +5,12 @@
 
 use leptos::prelude::*;
 use ruston_settings_core::settings::{
-    AppsPlacement, ClockAnchor, DockAlign, StartIcon, TaskbarPosition, TaskbarPreset,
+    AppIndicator, AppsPlacement, ClockAnchor, DockAlign, StartIcon, TaskbarPosition, TaskbarPreset,
     TaskbarSettings,
 };
 
 use crate::app::AppState;
+use crate::fields::{choice, flag, range};
 use crate::ui::{
     card_heading, note, page_header, row, row_stack, segmented, segmented_dis, slider, toggle,
     toggle_dis,
@@ -615,6 +616,60 @@ pub fn render(state: AppState) -> AnyView {
                 Some(tr("Часы где угодно.")),
                 tr("Выберите «В трее» или любое место на экране: сверху, справа, в центре, в углу. Режим «Свободно» позволяет перетаскивать часы мышью по рабочему столу."),
             )}
+        </div>
+        <div class="card">
+            {card_heading(tr("Тонкая настройка панели"))}
+            {flag(state, tr("Автоскрытие панели"), tr("Панель прячется к краю и появляется при наведении."), |s| s.taskbar.auto_hide, |s, v| { s.taskbar.auto_hide = v; s.taskbar.preset = TaskbarPreset::Custom; })}
+            {flag(state, tr("Плавающая панель"), tr("Отступ от края экрана и собственное скругление."), |s| s.taskbar.floating, |s, v| { s.taskbar.floating = v; s.taskbar.preset = TaskbarPreset::Custom; })}
+            {range(state, tr("Отступ от края"), tr("Для плавающей панели, 0–24 px."), |s| s.taskbar.margin, 0, 24, 1, " px", |s, v| { s.taskbar.margin = v; s.taskbar.preset = TaskbarPreset::Custom; })}
+            {range(state, tr("Скругление панели"), tr("Радиус углов, 0–28 px."), |s| s.taskbar.radius, 0, 28, 1, " px", |s, v| { s.taskbar.radius = v; s.taskbar.preset = TaskbarPreset::Custom; })}
+            {range(state, tr("Плотность фона панели"), tr("20–100 %."), |s| s.taskbar.opacity, 20, 100, 5, "%", |s, v| { s.taskbar.opacity = v; s.taskbar.preset = TaskbarPreset::Custom; })}
+            {range(state, tr("Насыщенность панели"), tr("50–150 %."), |s| s.taskbar.saturation, 50, 150, 5, "%", |s, v| { s.taskbar.saturation = v; s.taskbar.preset = TaskbarPreset::Custom; })}
+            {range(state, tr("Размер иконок приложений"), tr("Для приложений на панели задач, 14–36 px."), |s| s.taskbar.app_icon_size, 14, 36, 1, " px", |s, v| { s.taskbar.app_icon_size = v; s.taskbar.preset = TaskbarPreset::Custom; })}
+            {flag(state, tr("Подпись у «Пуск»"), tr("Показывать «RustonOS» рядом с иконкой «Пуск»."), |s| s.taskbar.start_label, |s, v| { s.taskbar.start_label = v; s.taskbar.preset = TaskbarPreset::Custom; })}
+            {range(state, tr("Размер иконок трея"), tr("12–26 px."), |s| s.taskbar.tray_icon_size, 12, 26, 1, " px", |s, v| { s.taskbar.tray_icon_size = v; s.taskbar.preset = TaskbarPreset::Custom; })}
+            {flag(state, tr("Скрытые иконки трея"), tr("Убирать часть значков трея под стрелку."), |s| s.taskbar.tray_hidden_icons, |s, v| { s.taskbar.tray_hidden_icons = v; s.taskbar.preset = TaskbarPreset::Custom; })}
+            {choice(
+                state,
+                tr("Индикатор запущенных приложений"),
+                tr("Точка, линия, свечение или без индикатора."),
+                |s| match s.taskbar.app_indicator {
+                    AppIndicator::Dot => "dot",
+                    AppIndicator::Line => "line",
+                    AppIndicator::Glow => "glow",
+                    AppIndicator::Off => "off",
+                }
+                .to_owned(),
+                vec![
+                    ("dot".to_owned(), tr("Точка")),
+                    ("line".to_owned(), tr("Линия")),
+                    ("glow".to_owned(), tr("Свечение")),
+                    ("off".to_owned(), tr("Скрыть")),
+                ],
+                |s, v| {
+                    s.taskbar.app_indicator = match v.as_str() {
+                        "line" => AppIndicator::Line,
+                        "glow" => AppIndicator::Glow,
+                        "off" => AppIndicator::Off,
+                        _ => AppIndicator::Dot,
+                    };
+                    s.taskbar.preset = TaskbarPreset::Custom;
+                },
+            )}
+        </div>
+        <div class="card">
+            {card_heading(tr("Внешний вид дока"))}
+            {flag(state, tr("Увеличение при наведении"), tr("Иконки дока приподнимаются и увеличиваются."), |s| s.taskbar.dock_magnify, |s, v| { s.taskbar.dock_magnify = v; s.taskbar.preset = TaskbarPreset::Custom; })}
+            {range(state, tr("Сила увеличения"), tr("Масштаб иконки при наведении, 100–150 %."), |s| s.taskbar.dock_hover_scale, 100, 150, 2, "%", |s, v| { s.taskbar.dock_hover_scale = v; s.taskbar.preset = TaskbarPreset::Custom; })}
+            {range(state, tr("Промежуток между иконками"), tr("4–24 px."), |s| s.taskbar.dock_gap, 4, 24, 1, " px", |s, v| { s.taskbar.dock_gap = v; s.taskbar.preset = TaskbarPreset::Custom; })}
+            {range(state, tr("Скругление дока"), tr("0–36 px."), |s| s.taskbar.dock_radius, 0, 36, 1, " px", |s, v| { s.taskbar.dock_radius = v; s.taskbar.preset = TaskbarPreset::Custom; })}
+            {range(state, tr("Плотность фона дока"), tr("20–100 %."), |s| s.taskbar.dock_opacity, 20, 100, 5, "%", |s, v| { s.taskbar.dock_opacity = v; s.taskbar.preset = TaskbarPreset::Custom; })}
+        </div>
+        <div class="card">
+            {card_heading(tr("Апплеты панели задач"))}
+            {flag(state, tr("Переключатель рабочих столов"), tr("Кнопки 1–3 для быстрого переключения столов на панели."), |s| s.taskbar.show_workspace_switch, |s, v| { s.taskbar.show_workspace_switch = v; s.taskbar.preset = TaskbarPreset::Custom; })}
+            {flag(state, tr("Список окон"), tr("Кнопки открытых окон прямо на панели задач."), |s| s.taskbar.show_task_list, |s, v| { s.taskbar.show_task_list = v; s.taskbar.preset = TaskbarPreset::Custom; })}
+            {flag(state, tr("Кнопка «Свернуть всё»"), tr("Показать рабочий стол одним нажатием."), |s| s.taskbar.show_desktop_button, |s, v| { s.taskbar.show_desktop_button = v; s.taskbar.preset = TaskbarPreset::Custom; })}
         </div>
         {note(
             "panel-bottom",

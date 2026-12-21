@@ -6,8 +6,9 @@ use ruston_settings_core::catalog::{self, CatalogApp};
 use ruston_settings_core::settings::Settings;
 
 use crate::app::AppState;
+use crate::fields::{choice, flag, range, select_field};
 use crate::icons::{Icon, catalog_icon};
-use crate::ui::{note, page_header, row, toggle};
+use crate::ui::{card_heading, note, page_header, row, toggle};
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Kind {
@@ -423,6 +424,35 @@ pub fn render(state: AppState) -> AnyView {
             tr("Сейчас здесь черновой список из прототипа RustonOS — он заменится финальным списком. Механика отключения, удаления, установки и автозагрузки останется той же."),
         )}
         {move || dialog()}
+
+        <div class="card">
+            {card_heading(tr("Приложения по умолчанию и запуск"))}
+            {select_field(state, tr("Браузер по умолчанию"), tr("Чем открывать сайты."), |s| s.apps.default_browser.clone(), app_options(tr), |s, v| s.apps.default_browser = v)}
+            {select_field(state, tr("Проводник по умолчанию"), tr("Чем открывать папки."), |s| s.apps.default_files.clone(), app_options(tr), |s, v| s.apps.default_files = v)}
+            {select_field(state, tr("Терминал по умолчанию"), tr("Чем открывать консоль."), |s| s.apps.default_terminal.clone(), app_options(tr), |s, v| s.apps.default_terminal = v)}
+            {select_field(state, tr("Редактор по умолчанию"), tr("Чем открывать код и текст."), |s| s.apps.default_editor.clone(), app_options(tr), |s, v| s.apps.default_editor = v)}
+            {select_field(state, tr("Просмотрщик изображений"), tr("Чем открывать картинки."), |s| s.apps.default_viewer.clone(), app_options(tr), |s, v| s.apps.default_viewer = v)}
+            {select_field(state, tr("Музыкальный проигрыватель"), tr("Чем открывать аудио."), |s| s.apps.default_music.clone(), app_options(tr), |s, v| s.apps.default_music = v)}
+            {range(state, tr("Задержка автозапуска"), tr("Через сколько миллисекунд запускать приложения при входе."), |s| s.apps.start_delay_ms, 0, 10000, 500, " мс", |s, v| s.apps.start_delay_ms = v)}
+            {flag(state, tr("Восстанавливать окна сессии"), tr("При следующем запуске открыть те же окна."), |s| s.apps.restore_session, |s, v| s.apps.restore_session = v)}
+            {choice(state, tr("Недавних приложений"), tr("Сколько последних приложений показывать."), |s| s.apps.recent_limit.to_string(), vec![("3".to_owned(),"3".to_owned()),("6".to_owned(),"6".to_owned()),("9".to_owned(),"9".to_owned()),("12".to_owned(),"12".to_owned())], |s, v| s.apps.recent_limit = v.parse().unwrap_or(6))}
+        </div>
     }
     .into_any()
+}
+
+fn app_options(tr: impl Fn(&str) -> String) -> Vec<(String, String)> {
+    vec![
+        ("browser".to_owned(), tr("Rustic Browser")),
+        ("files".to_owned(), tr("Rustic Files")),
+        ("terminal".to_owned(), tr("Rustic Terminal")),
+        ("code".to_owned(), tr("Rustic Code")),
+        ("notes".to_owned(), tr("Rustic Notes")),
+        ("gallery".to_owned(), tr("Rustic Gallery")),
+        ("media".to_owned(), tr("Rustic Media")),
+        ("music".to_owned(), tr("Rustic Music")),
+        ("clock".to_owned(), tr("Часы")),
+        ("calendar".to_owned(), tr("Календарь")),
+        ("calculator".to_owned(), tr("Калькулятор")),
+    ]
 }

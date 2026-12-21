@@ -2128,3 +2128,24 @@ svg {
 .tbpClockW.anchor-bottom-center { bottom: 6px; left: 50%; translate: -50% 0; }
 .tbpClockW.anchor-bottom-right { bottom: 6px; right: 6px; }
 .tbpClockW.anchor-free { translate: -50% -50%; }
+
+/* Extended sections: text inputs */
+.textInput {
+  width: 190px;
+  max-width: 46vw;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--soft);
+  color: inherit;
+  font: inherit;
+  font-size: 12.5px;
+  outline: none;
+}
+.textInput:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.rowControl .select {
+  max-width: 48vw;
+}

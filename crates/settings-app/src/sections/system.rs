@@ -3,11 +3,16 @@
 
 use std::time::Duration;
 
+use crate::fields::{choice, flag, range, select_field, text_field};
 use leptos::prelude::*;
 use ruston_settings_core::regions::{
     date_parts, format_long_date, format_numeric_date, format_time, offset_label,
 };
-use ruston_settings_core::settings::{ClockFormat, DateFormat, FirstDay, PanelClock};
+use ruston_settings_core::settings::{
+    BadgeStyle, CalendarView, ClockFormat, ColorFilter, DateFormat, EqPreset, FirstDay,
+    HotCornerAction, MonitorLayout, PanelClock, ScreensaverStyle, ShortcutSide, SoundTheme,
+    ToastAnimation, ToastPosition,
+};
 
 use crate::app::AppState;
 use crate::bridge;
@@ -147,6 +152,31 @@ pub fn desktop(state: AppState) -> AnyView {
             Some(tr("Общий профиль настроек.")),
             tr("Значения сохраняются в профиль пользователя RustonOS и подхватываются оболочкой при следующем входе."),
         )}
+
+        <div class="card">
+            {card_heading(tr("Оболочка и жесты"))}
+            {choice(
+                state,
+                tr("Сторона ярлыков"),
+                tr("Где показывать «Домашняя», «Документы» и «Корзина»."),
+                |s| match s.desktop.shortcut_side {
+                    ShortcutSide::Left => "left",
+                    ShortcutSide::Right => "right",
+                }
+                .to_owned(),
+                vec![("left".to_owned(), tr("Слева")), ("right".to_owned(), tr("Справа"))],
+                |s, v| s.desktop.shortcut_side = if v == "right" { ShortcutSide::Right } else { ShortcutSide::Left },
+            )}
+            {flag(state, tr("Открывать ярлыки одним кликом"), tr("Иначе требуется двойной клик."), |s| s.desktop.shortcuts_single_click, |s, v| s.desktop.shortcuts_single_click = v)}
+            {flag(state, tr("Фокус следует за мышью"), tr("Окно под курсором становится активным."), |s| s.desktop.focus_follows_mouse, |s, v| s.desktop.focus_follows_mouse = v)}
+            {flag(state, tr("Колесо мыши переключает столы"), tr("Прокрутка на рабочем столе меняет рабочий стол."), |s| s.desktop.scroll_switch, |s, v| s.desktop.scroll_switch = v)}
+            {flag(state, tr("Прилипание к краям"), tr("Притягивать окна к краям экрана."), |s| s.desktop.edge_snap, |s, v| s.desktop.edge_snap = v)}
+            {flag(state, tr("Активные углы"), tr("Действия при наведении на углы экрана."), |s| s.desktop.hot_corners, |s, v| s.desktop.hot_corners = v)}
+            {choice(state, tr("Верхний левый угол"), tr("Действие горячего угла."), |s| hot_name(s.desktop.hot_corner_tl), hot_options(&tr), |s, v| s.desktop.hot_corner_tl = hot_of(&v))}
+            {choice(state, tr("Верхний правый угол"), tr("Действие горячего угла."), |s| hot_name(s.desktop.hot_corner_tr), hot_options(&tr), |s, v| s.desktop.hot_corner_tr = hot_of(&v))}
+            {choice(state, tr("Нижний левый угол"), tr("Действие горячего угла."), |s| hot_name(s.desktop.hot_corner_bl), hot_options(&tr), |s, v| s.desktop.hot_corner_bl = hot_of(&v))}
+            {choice(state, tr("Нижний правый угол"), tr("Действие горячего угла."), |s| hot_name(s.desktop.hot_corner_br), hot_options(&tr), |s, v| s.desktop.hot_corner_br = hot_of(&v))}
+        </div>
     }
     .into_any()
 }
@@ -205,6 +235,53 @@ pub fn display(state: AppState) -> AnyView {
             Some(tr("Как это работает.")),
             tr("В прототипе яркость и ночной свет применяются к окну настроек как фильтр. В дистрибутиве RustonOS они управляют подсветкой дисплея и цветовой температурой."),
         )}
+
+        <div class="card">
+            {card_heading(tr("Цвет и изображение"))}
+            {range(state, tr("Контраст"), tr("50–150 %."), |s| s.display.contrast, 50, 150, 5, "%", |s, v| s.display.contrast = v)}
+            {range(state, tr("Насыщенность"), tr("0–150 %."), |s| s.display.saturation, 0, 150, 5, "%", |s, v| s.display.saturation = v)}
+            {range(state, tr("Гамма"), tr("60–140 %."), |s| s.display.gamma, 60, 140, 5, "%", |s, v| s.display.gamma = v)}
+            {choice(
+                state,
+                tr("Цветовой фильтр"),
+                tr("Коррекция для дальтонизма или чёрно-белый экран."),
+                |s| filter_name(s.display.color_filter),
+                vec![
+                    ("none".to_owned(), tr("Нет")),
+                    ("grayscale".to_owned(), tr("Ч/Б")),
+                    ("protanopia".to_owned(), tr("Протанопия")),
+                    ("deuteranopia".to_owned(), tr("Дейтеранопия")),
+                    ("tritanopia".to_owned(), tr("Тританопия")),
+                    ("invert".to_owned(), tr("Инверсия")),
+                ],
+                |s, v| s.display.color_filter = filter_of(&v),
+            )}
+            {flag(state, tr("Ночной свет по расписанию"), tr("Включать тёплый оттенок по времени."), |s| s.display.night_schedule, |s, v| s.display.night_schedule = v)}
+            {text_field(state, tr("Начало ночного света"), tr("Время в формате ЧЧ:ММ."), |s| s.display.night_start.clone(), "20:00", |s, v| s.display.night_start = v)}
+            {text_field(state, tr("Конец ночного света"), tr("Время в формате ЧЧ:ММ."), |s| s.display.night_end.clone(), "07:00", |s, v| s.display.night_end = v)}
+        </div>
+        <div class="card">
+            {card_heading(tr("Монитор и заставка"))}
+            {choice(state, tr("Масштаб интерфейса"), tr("100–200 %.", ), |s| s.display.scale.to_string(), vec![("100".to_owned(),"100 %".to_owned()),("125".to_owned(),"125 %".to_owned()),("150".to_owned(),"150 %".to_owned()),("175".to_owned(),"175 %".to_owned()),("200".to_owned(),"200 %".to_owned())], |s, v| s.display.scale = v.parse().unwrap_or(100))}
+            {choice(state, tr("Частота обновления"), tr("Герцы, если поддерживает монитор."), |s| s.display.refresh_rate.to_string(), vec![("60".to_owned(),"60 Гц".to_owned()),("90".to_owned(),"90 Гц".to_owned()),("120".to_owned(),"120 Гц".to_owned()),("144".to_owned(),"144 Гц".to_owned()),("165".to_owned(),"165 Гц".to_owned()),("240".to_owned(),"240 Гц".to_owned())], |s, v| s.display.refresh_rate = v.parse().unwrap_or(60))}
+            {flag(state, tr("HDR"), tr("Расширенный динамический диапазон (если поддерживается)."), |s| s.display.hdr, |s, v| s.display.hdr = v)}
+            {flag(state, tr("Адаптивная яркость"), tr("Подстраивать яркость под окружение."), |s| s.display.adaptive_brightness, |s, v| s.display.adaptive_brightness = v)}
+            {choice(
+                state,
+                tr("Режим мониторов"),
+                tr("Как работать с несколькими мониторами."),
+                |s| layout_name(s.display.monitor_layout),
+                vec![
+                    ("extend".to_owned(), tr("Расширить")),
+                    ("duplicate".to_owned(), tr("Дублировать")),
+                    ("secondonly".to_owned(), tr("Только второй")),
+                ],
+                |s, v| s.display.monitor_layout = layout_of(&v),
+            )}
+            {flag(state, tr("Заставка"), tr("Показывать заставку при бездействии."), |s| s.display.screensaver, |s, v| s.display.screensaver = v)}
+            {choice(state, tr("Таймаут заставки"), tr("Через сколько минут бездействия."), |s| s.display.screensaver_timeout.to_string(), vec![("1".to_owned(),"1 мин".to_owned()),("5".to_owned(),"5 мин".to_owned()),("10".to_owned(),"10 мин".to_owned()),("15".to_owned(),"15 мин".to_owned()),("30".to_owned(),"30 мин".to_owned()),("60".to_owned(),"60 мин".to_owned())], |s, v| s.display.screensaver_timeout = v.parse().unwrap_or(10))}
+            {choice(state, tr("Вид заставки"), tr("Часы, пустой экран или слайдшоу."), |s| saver_name(s.display.screensaver_style), vec![("clock".to_owned(),tr("Часы")),("blank".to_owned(),tr("Пустой экран")),("slideshow".to_owned(),tr("Слайдшоу"))], |s, v| s.display.screensaver_style = saver_of(&v))}
+        </div>
     }
     .into_any()
 }
@@ -307,6 +384,58 @@ pub fn sound(state: AppState) -> AnyView {
             Some(tr("В RustonOS.")),
             tr("Громкость применяется к устройству вывода по умолчанию — PipeWire, PulseAudio или ALSA."),
         )}
+
+        <div class="card">
+            {card_heading(tr("Устройства и микшер"))}
+            {range(state, tr("Баланс каналов"), tr("50 % — поровну; 0 % — левый канал, 100 % — правый."), |s| s.sound.balance, 0, 100, 5, "%", |s, v| s.sound.balance = v)}
+            {flag(state, tr("Моно-звук"), tr("Объединять левый и правый каналы."), |s| s.sound.mono, |s, v| s.sound.mono = v)}
+            {text_field(state, tr("Устройство вывода"), tr("Пусто — устройство по умолчанию в системе."), |s| s.sound.output_device.clone(), "По умолчанию", |s, v| s.sound.output_device = v)}
+            {text_field(state, tr("Устройство ввода"), tr("Пусто — микрофон по умолчанию."), |s| s.sound.input_device.clone(), "По умолчанию", |s, v| s.sound.input_device = v)}
+            {range(state, tr("Чувствительность микрофона"), tr("0–100 %."), |s| s.sound.mic_gain, 0, 100, 5, "%", |s, v| s.sound.mic_gain = v)}
+            {flag(state, tr("Шумоподавление"), tr("Убирать фоновый шум с микрофона."), |s| s.sound.noise_suppression, |s, v| s.sound.noise_suppression = v)}
+            {flag(state, tr("Пространственный звук"), tr("Объёмное звучание, если доступно."), |s| s.sound.spatial_audio, |s, v| s.sound.spatial_audio = v)}
+        </div>
+        <div class="card">
+            {card_heading(tr("Эквалайзер и эффекты"))}
+            {choice(
+                state,
+                tr("Пресет эквалайзера"),
+                tr("Готовая кривая звука."),
+                |s| eq_name(s.sound.equalizer),
+                vec![
+                    ("flat".to_owned(), tr("Ровный")),
+                    ("bass".to_owned(), tr("Бас")),
+                    ("treble".to_owned(), tr("Высокие")),
+                    ("vocal".to_owned(), tr("Вокал")),
+                    ("rock".to_owned(), tr("Рок")),
+                    ("custom".to_owned(), tr("Свой")),
+                ],
+                |s, v| s.sound.equalizer = eq_of(&v),
+            )}
+            {range(state, tr("Усиление басов"), tr("0–12 дБ."), |s| s.sound.bass_boost, 0, 12, 1, " дБ", |s, v| s.sound.bass_boost = v)}
+            {flag(state, tr("Нормализация громкости"), tr("Выравнивать громкость между приложениями."), |s| s.sound.normalization, |s, v| s.sound.normalization = v)}
+            {flag(state, tr("Приглушать при уведомлениях"), tr("Снижать громкость на время уведомления."), |s| s.sound.ducking, |s, v| s.sound.ducking = v)}
+        </div>
+        <div class="card">
+            {card_heading(tr("Звуки системы"))}
+            {choice(
+                state,
+                tr("Звуковая тема"),
+                tr("Набор звуков интерфейса."),
+                |s| theme_name(s.sound.sound_theme),
+                vec![
+                    ("ruston".to_owned(), tr("Ruston")),
+                    ("minimal".to_owned(), tr("Минимал")),
+                    ("silent".to_owned(), tr("Без звуков")),
+                ],
+                |s, v| s.sound.sound_theme = theme_of(&v),
+            )}
+            {flag(state, tr("Звук запуска"), tr("Проигрывать приветствие при старте оболочки."), |s| s.sound.startup_sound, |s, v| s.sound.startup_sound = v)}
+            {flag(state, tr("Звук завершения"), tr("Проигрывать при выключении."), |s| s.sound.shutdown_sound, |s, v| s.sound.shutdown_sound = v)}
+            {flag(state, tr("Медиа-клавиши"), tr("Реагировать на клавиши воспроизведения."), |s| s.sound.media_keys, |s, v| s.sound.media_keys = v)}
+            {flag(state, tr("Запоминать громкость"), tr("Восстанавливать громкость при следующем запуске."), |s| s.sound.remember_volume, |s, v| s.sound.remember_volume = v)}
+            {flag(state, tr("Автовоспроизведение"), tr("Начинать воспроизведение медиа при открытии."), |s| s.sound.autoplay_media, |s, v| s.sound.autoplay_media = v)}
+        </div>
     }
     .into_any()
 }
@@ -405,6 +534,86 @@ pub fn notifications(state: AppState) -> AnyView {
             Some(tr("В RustonOS.")),
             tr("Настройки действуют на центр уведомлений верхней панели: колокольчик, тосты и счётчик непрочитанных."),
         )}
+
+        <div class="card">
+            {card_heading(tr("Вид и поведение"))}
+            {choice(
+                state,
+                tr("Позиция тостов"),
+                tr("Где появляются всплывающие уведомления."),
+                |s| match s.notifications.position {
+                    ToastPosition::TopLeft => "top-left",
+                    ToastPosition::TopCenter => "top-center",
+                    ToastPosition::TopRight => "top-right",
+                    ToastPosition::BottomLeft => "bottom-left",
+                    ToastPosition::BottomCenter => "bottom-center",
+                    ToastPosition::BottomRight => "bottom-right",
+                }
+                .to_owned(),
+                vec![
+                    ("top-left".to_owned(), tr("Сверху слева")),
+                    ("top-center".to_owned(), tr("Сверху по центру")),
+                    ("top-right".to_owned(), tr("Сверху справа")),
+                    ("bottom-left".to_owned(), tr("Снизу слева")),
+                    ("bottom-center".to_owned(), tr("Снизу по центру")),
+                    ("bottom-right".to_owned(), tr("Снизу справа")),
+                ],
+                |s, v| {
+                    s.notifications.position = match v.as_str() {
+                        "top-left" => ToastPosition::TopLeft,
+                        "top-center" => ToastPosition::TopCenter,
+                        "top-right" => ToastPosition::TopRight,
+                        "bottom-left" => ToastPosition::BottomLeft,
+                        "bottom-center" => ToastPosition::BottomCenter,
+                        _ => ToastPosition::BottomRight,
+                    };
+                },
+            )}
+            {range(state, tr("Прозрачность тостов"), tr("40–100 %."), |s| s.notifications.opacity, 40, 100, 5, "%", |s, v| s.notifications.opacity = v)}
+            {choice(
+                state,
+                tr("Анимация тостов"),
+                tr("Появление уведомлений."),
+                |s| match s.notifications.animation {
+                    ToastAnimation::Slide => "slide",
+                    ToastAnimation::Fade => "fade",
+                    ToastAnimation::Scale => "scale",
+                }
+                .to_owned(),
+                vec![("slide".to_owned(), tr("Сдвиг")), ("fade".to_owned(), tr("Плавно")), ("scale".to_owned(), tr("Масштаб"))],
+                |s, v| {
+                    s.notifications.animation = match v.as_str() {
+                        "fade" => ToastAnimation::Fade,
+                        "scale" => ToastAnimation::Scale,
+                        _ => ToastAnimation::Slide,
+                    };
+                },
+            )}
+            {flag(state, tr("Показывать текст уведомления"), tr("Скрывать содержимое, если выключено."), |s| s.notifications.show_preview, |s, v| s.notifications.show_preview = v)}
+            {flag(state, tr("Группировать уведомления"), tr("Схлопывать одинаковые уведомления."), |s| s.notifications.group, |s, v| s.notifications.group = v)}
+            {flag(state, tr("Не беспокоить в полноэкранном режиме"), tr("Автоматически включать DND в полноэкранных приложениях."), |s| s.notifications.fullscreen_dnd, |s, v| s.notifications.fullscreen_dnd = v)}
+            {flag(state, tr("Расписание «Не беспокоить»"), tr("Включать DND по времени."), |s| s.notifications.dnd_schedule, |s, v| s.notifications.dnd_schedule = v)}
+            {text_field(state, tr("Начало DND"), tr("Время в формате ЧЧ:ММ."), |s| s.notifications.dnd_start.clone(), "22:00", |s, v| s.notifications.dnd_start = v)}
+            {text_field(state, tr("Конец DND"), tr("Время в формате ЧЧ:ММ."), |s| s.notifications.dnd_end.clone(), "08:00", |s, v| s.notifications.dnd_end = v)}
+            {choice(
+                state,
+                tr("Отложить на"),
+                tr("Длительность повтора напоминания."),
+                |s| s.notifications.snooze.to_string(),
+                vec![("5".to_owned(),"5 мин".to_owned()),("10".to_owned(),"10 мин".to_owned()),("15".to_owned(),"15 мин".to_owned()),("30".to_owned(),"30 мин".to_owned())],
+                |s, v| s.notifications.snooze = v.parse().unwrap_or(10),
+            )}
+            {flag(state, tr("Повторять до прочтения"), tr("Напоминать о непрочитанных уведомлениях."), |s| s.notifications.repeat, |s, v| s.notifications.repeat = v)}
+            {flag(state, tr("Очищать при выходе"), tr("Удалять историю уведомлений при завершении."), |s| s.notifications.clear_on_exit, |s, v| s.notifications.clear_on_exit = v)}
+            {choice(
+                state,
+                tr("Стиль бейджа"),
+                tr("Точка или число непрочитанных."),
+                |s| badge_name(s.notifications.badge_style),
+                vec![("dot".to_owned(), tr("Точка")), ("count".to_owned(), tr("Число"))],
+                |s, v| s.notifications.badge_style = if v == "count" { BadgeStyle::Count } else { BadgeStyle::Dot },
+            )}
+        </div>
     }
     .into_any()
 }
@@ -599,6 +808,41 @@ pub fn date_time(state: AppState) -> AnyView {
             Some(tr("Часы RustonOS.")),
             tr("Формат времени и даты сразу влияет на часы в верхней панели, виджет «Часы» и календарь."),
         )}
+
+        <div class="card">
+            {card_heading(tr("Дополнительно"))}
+            {select_field(
+                state,
+                tr("Часовой пояс (переопределение)"),
+                tr("Если не выбрано — используется город из раздела «Язык и регион»."),
+                |s| s.date_time.timezone_override.clone(),
+                timezone_options(tr),
+                |s, v| s.date_time.timezone_override = v,
+            )}
+            {flag(state, tr("Номера недель"), tr("Показывать номер недели в календаре."), |s| s.date_time.show_week_numbers, |s, v| s.date_time.show_week_numbers = v)}
+            {choice(
+                state,
+                tr("Первый экран календаря"),
+                tr("Что открывать при нажатии на часы."),
+                |s| match s.date_time.first_view {
+                    CalendarView::Month => "month",
+                    CalendarView::Year => "year",
+                    CalendarView::Schedule => "schedule",
+                }
+                .to_owned(),
+                vec![("month".to_owned(), tr("Месяц")), ("year".to_owned(), tr("Год")), ("schedule".to_owned(), tr("Повестка"))],
+                |s, v| {
+                    s.date_time.first_view = match v.as_str() {
+                        "year" => CalendarView::Year,
+                        "schedule" => CalendarView::Schedule,
+                        _ => CalendarView::Month,
+                    };
+                },
+            )}
+            {text_field(state, tr("NTP-сервер"), tr("Адрес сервера синхронизации времени."), |s| s.date_time.ntp_server.clone(), "pool.ntp.org", |s, v| s.date_time.ntp_server = v)}
+            {flag(state, tr("Праздники"), tr("Отмечать праздники страны в календаре."), |s| s.date_time.show_holidays, |s, v| s.date_time.show_holidays = v)}
+            {text_field(state, tr("Свой формат даты"), tr("Например DD.MM.YYYY или YYYY-MM-DD. Пусто — стандартный формат."), |s| s.date_time.date_custom.clone(), "DD.MM.YYYY", |s, v| s.date_time.date_custom = v)}
+        </div>
     }
     .into_any()
 }
@@ -666,6 +910,175 @@ pub fn privacy(state: AppState) -> AnyView {
             Some(tr("Данные остаются на устройстве.")),
             tr("Ruston Settings ничего не отправляет в сеть: настройки лежат в локальном файле, телеметрия не собирается."),
         )}
+
+        <div class="card">
+            {card_heading(tr("Телеметрия и история"))}
+            {flag(state, tr("Статистика использования"), tr("Отправлять анонимную статистику использования."), |s| s.privacy.telemetry_usage, |s, v| s.privacy.telemetry_usage = v)}
+            {flag(state, tr("Отчёты о сбоях"), tr("Отправлять отчёты при ошибках."), |s| s.privacy.telemetry_crash, |s, v| s.privacy.telemetry_crash = v)}
+            {flag(state, tr("Персональные рекомендации"), tr("Подсказки на основе ваших действий."), |s| s.privacy.personalized, |s, v| s.privacy.personalized = v)}
+            {flag(state, tr("История поиска"), tr("Сохранять поисковые запросы."), |s| s.privacy.search_history, |s, v| s.privacy.search_history = v)}
+            {flag(state, tr("Недавние документы"), tr("Помнить открытые документы."), |s| s.privacy.recent_documents, |s, v| s.privacy.recent_documents = v)}
+            {flag(state, tr("Недавние приложения"), tr("Помнить запущенные приложения."), |s| s.privacy.recent_apps, |s, v| s.privacy.recent_apps = v)}
+            {flag(state, tr("Горячая клавиша приватного режима"), tr("Разрешить сочетание для приватного режима."), |s| s.privacy.private_hotkey, |s, v| s.privacy.private_hotkey = v)}
+        </div>
+        <div class="card">
+            {card_heading(tr("Буфер обмена и права"))}
+            {choice(
+                state,
+                tr("Автоочистка буфера"),
+                tr("Через сколько секунд очищать системный буфер."),
+                |s| s.privacy.clipboard_clear_seconds.to_string(),
+                vec![("0".to_owned(), tr("Никогда")), ("10".to_owned(), "10 с".to_owned()), ("30".to_owned(), "30 с".to_owned()), ("60".to_owned(), "60 с".to_owned()), ("300".to_owned(), "5 мин".to_owned())],
+                |s, v| s.privacy.clipboard_clear_seconds = v.parse().unwrap_or(0),
+            )}
+            {flag(state, tr("Хранить изображения"), tr("Сохранять картинки в истории буфера."), |s| s.privacy.clipboard_images, |s, v| s.privacy.clipboard_images = v)}
+            {choice(
+                state,
+                tr("Максимальный размер записи"),
+                tr("Лимит одного элемента истории буфера."),
+                |s| s.privacy.clipboard_max_kb.to_string(),
+                vec![("100".to_owned(), "100 КБ".to_owned()), ("500".to_owned(), "500 КБ".to_owned()), ("1000".to_owned(), "1 МБ".to_owned()), ("5000".to_owned(), "5 МБ".to_owned())],
+                |s, v| s.privacy.clipboard_max_kb = v.parse().unwrap_or(500),
+            )}
+            {flag(state, tr("Доступ к камере"), tr("Разрешить приложениям использовать камеру."), |s| s.privacy.camera_access, |s, v| s.privacy.camera_access = v)}
+            {flag(state, tr("Доступ к микрофону"), tr("Разрешить приложениям использовать микрофон."), |s| s.privacy.microphone_access, |s, v| s.privacy.microphone_access = v)}
+            {flag(state, tr("Доступ к геолокации"), tr("Разрешить приложениям определять местоположение."), |s| s.privacy.location_access, |s, v| s.privacy.location_access = v)}
+            {flag(state, tr("Доступ к уведомлениям"), tr("Разрешить приложениям отправлять уведомления."), |s| s.privacy.notifications_access, |s, v| s.privacy.notifications_access = v)}
+            {flag(state, tr("Очищать данные браузера при выходе"), tr("Удалять кэш и историю браузера при завершении."), |s| s.privacy.clear_browser_data_on_exit, |s, v| s.privacy.clear_browser_data_on_exit = v)}
+        </div>
     }
     .into_any()
+}
+
+fn hot_name(a: HotCornerAction) -> String {
+    match a {
+        HotCornerAction::None => "none",
+        HotCornerAction::QuickSettings => "quick",
+        HotCornerAction::AppsMenu => "apps",
+        HotCornerAction::ShowDesktop => "desktop",
+        HotCornerAction::Notifications => "notifications",
+        HotCornerAction::Calendar => "calendar",
+    }
+    .to_owned()
+}
+fn hot_options(tr: &dyn Fn(&str) -> String) -> Vec<(String, String)> {
+    vec![
+        ("none".to_owned(), tr("Нет")),
+        ("quick".to_owned(), tr("Быстрые настройки")),
+        ("apps".to_owned(), tr("Меню приложений")),
+        ("desktop".to_owned(), tr("Показать рабочий стол")),
+        ("notifications".to_owned(), tr("Уведомления")),
+        ("calendar".to_owned(), tr("Календарь")),
+    ]
+}
+fn hot_of(v: &str) -> HotCornerAction {
+    match v {
+        "quick" => HotCornerAction::QuickSettings,
+        "apps" => HotCornerAction::AppsMenu,
+        "desktop" => HotCornerAction::ShowDesktop,
+        "notifications" => HotCornerAction::Notifications,
+        "calendar" => HotCornerAction::Calendar,
+        _ => HotCornerAction::None,
+    }
+}
+fn filter_name(f: ColorFilter) -> String {
+    match f {
+        ColorFilter::None => "none",
+        ColorFilter::Grayscale => "grayscale",
+        ColorFilter::Protanopia => "protanopia",
+        ColorFilter::Deuteranopia => "deuteranopia",
+        ColorFilter::Tritanopia => "tritanopia",
+        ColorFilter::Invert => "invert",
+    }
+    .to_owned()
+}
+fn filter_of(v: &str) -> ColorFilter {
+    match v {
+        "grayscale" => ColorFilter::Grayscale,
+        "protanopia" => ColorFilter::Protanopia,
+        "deuteranopia" => ColorFilter::Deuteranopia,
+        "tritanopia" => ColorFilter::Tritanopia,
+        "invert" => ColorFilter::Invert,
+        _ => ColorFilter::None,
+    }
+}
+fn layout_name(l: MonitorLayout) -> String {
+    match l {
+        MonitorLayout::Extend => "extend",
+        MonitorLayout::Duplicate => "duplicate",
+        MonitorLayout::SecondOnly => "secondonly",
+    }
+    .to_owned()
+}
+fn layout_of(v: &str) -> MonitorLayout {
+    match v {
+        "duplicate" => MonitorLayout::Duplicate,
+        "secondonly" => MonitorLayout::SecondOnly,
+        _ => MonitorLayout::Extend,
+    }
+}
+fn saver_name(s: ScreensaverStyle) -> String {
+    match s {
+        ScreensaverStyle::Clock => "clock",
+        ScreensaverStyle::Blank => "blank",
+        ScreensaverStyle::Slideshow => "slideshow",
+    }
+    .to_owned()
+}
+fn saver_of(v: &str) -> ScreensaverStyle {
+    match v {
+        "blank" => ScreensaverStyle::Blank,
+        "slideshow" => ScreensaverStyle::Slideshow,
+        _ => ScreensaverStyle::Clock,
+    }
+}
+fn eq_name(e: EqPreset) -> String {
+    match e {
+        EqPreset::Flat => "flat",
+        EqPreset::Bass => "bass",
+        EqPreset::Treble => "treble",
+        EqPreset::Vocal => "vocal",
+        EqPreset::Rock => "rock",
+        EqPreset::Custom => "custom",
+    }
+    .to_owned()
+}
+fn eq_of(v: &str) -> EqPreset {
+    match v {
+        "bass" => EqPreset::Bass,
+        "treble" => EqPreset::Treble,
+        "vocal" => EqPreset::Vocal,
+        "rock" => EqPreset::Rock,
+        "custom" => EqPreset::Custom,
+        _ => EqPreset::Flat,
+    }
+}
+fn theme_name(t: SoundTheme) -> String {
+    match t {
+        SoundTheme::Ruston => "ruston",
+        SoundTheme::Minimal => "minimal",
+        SoundTheme::Silent => "silent",
+    }
+    .to_owned()
+}
+fn theme_of(v: &str) -> SoundTheme {
+    match v {
+        "minimal" => SoundTheme::Minimal,
+        "silent" => SoundTheme::Silent,
+        _ => SoundTheme::Ruston,
+    }
+}
+fn badge_name(b: BadgeStyle) -> String {
+    match b {
+        BadgeStyle::Dot => "dot",
+        BadgeStyle::Count => "count",
+    }
+    .to_owned()
+}
+fn timezone_options(tr: impl Fn(&str) -> String) -> Vec<(String, String)> {
+    let mut out = vec![(String::new(), tr("Как в регионе"))];
+    for city in ruston_settings_core::regions::CITIES {
+        out.push((city.id.to_owned(), city.id.to_owned()));
+    }
+    out
 }
