@@ -105,11 +105,11 @@
       "id": "clock",
       "name": "Часы",
       "description": "Время, секундомер и будильник",
-      "category": "standard",
+      "category": "system",
       "icon": "clock",
       "gradient": "#777788,#212330",
-      "canDisable": true,
-      "canRemove": true
+      "canDisable": false,
+      "canRemove": false
     },
     {
       "id": "monitor",
