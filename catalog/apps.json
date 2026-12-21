@@ -1,0 +1,235 @@
+{
+  "_comment": "Примеры приложений из текущего прототипа RustonOS. Заменяется финальным списком от пользователя.",
+  "apps": [
+    {
+      "id": "settings",
+      "name": "Rustic Settings",
+      "description": "Системные настройки RustonOS",
+      "category": "system",
+      "icon": "settings",
+      "gradient": "#b6bdc8,#505769",
+      "canDisable": false,
+      "canRemove": false
+    },
+    {
+      "id": "store",
+      "name": "Rustic Store",
+      "description": "Магазин приложений · Rustyard",
+      "category": "system",
+      "icon": "store",
+      "gradient": "#ffbd58,#fa5121",
+      "canDisable": true,
+      "canRemove": false
+    },
+    {
+      "id": "files",
+      "name": "Rustic Files",
+      "description": "Проводник по файлам и папкам",
+      "category": "standard",
+      "icon": "files",
+      "gradient": "#7ad0ff,#2380df",
+      "canDisable": true,
+      "canRemove": true
+    },
+    {
+      "id": "browser",
+      "name": "Rustic Browser",
+      "description": "Веб-браузер",
+      "category": "standard",
+      "icon": "browser",
+      "gradient": "#58e4ff,#0755ee",
+      "canDisable": true,
+      "canRemove": true
+    },
+    {
+      "id": "terminal",
+      "name": "Rustic Terminal",
+      "description": "Командная строка",
+      "category": "standard",
+      "icon": "terminal",
+      "gradient": "#444652,#101017",
+      "canDisable": true,
+      "canRemove": true
+    },
+    {
+      "id": "ai",
+      "name": "Rustic AI",
+      "description": "Ассистент и команды",
+      "category": "standard",
+      "icon": "sparkle",
+      "gradient": "#ffb37a,#ff5c36",
+      "canDisable": true,
+      "canRemove": true
+    },
+    {
+      "id": "code",
+      "name": "Rustic Code",
+      "description": "Редактор кода",
+      "category": "standard",
+      "icon": "code",
+      "gradient": "#52acff,#2551d4",
+      "canDisable": true,
+      "canRemove": true
+    },
+    {
+      "id": "notes",
+      "name": "Rustic Notes",
+      "description": "Заметки и документы",
+      "category": "standard",
+      "icon": "notes",
+      "gradient": "#c9b28e,#7d6a52",
+      "canDisable": true,
+      "canRemove": true
+    },
+    {
+      "id": "music",
+      "name": "Rustic Music",
+      "description": "Музыкальный плеер",
+      "category": "standard",
+      "icon": "music",
+      "gradient": "#ff8492,#ec144b",
+      "canDisable": true,
+      "canRemove": true
+    },
+    {
+      "id": "calculator",
+      "name": "Калькулятор",
+      "description": "Быстрые вычисления",
+      "category": "standard",
+      "icon": "calculator",
+      "gradient": "#565663,#111111",
+      "canDisable": true,
+      "canRemove": true
+    },
+    {
+      "id": "clock",
+      "name": "Часы",
+      "description": "Время, секундомер и будильник",
+      "category": "standard",
+      "icon": "clock",
+      "gradient": "#777788,#212330",
+      "canDisable": true,
+      "canRemove": true
+    },
+    {
+      "id": "monitor",
+      "name": "Rustic Monitor",
+      "description": "Окна и производительность",
+      "category": "standard",
+      "icon": "monitor",
+      "gradient": "#54dfa4,#066760",
+      "canDisable": true,
+      "canRemove": true
+    },
+    {
+      "id": "gallery",
+      "name": "Rustic Gallery",
+      "description": "Изображения и обои",
+      "category": "standard",
+      "icon": "gallery",
+      "gradient": "#ff9e7d,#bd3289",
+      "canDisable": true,
+      "canRemove": true
+    },
+    {
+      "id": "calendar",
+      "name": "Календарь",
+      "description": "События и напоминания",
+      "category": "standard",
+      "icon": "calendar",
+      "gradient": "#fd928e,#e83232",
+      "canDisable": true,
+      "canRemove": true
+    },
+    {
+      "id": "media",
+      "name": "Rustic Media",
+      "description": "Видеоплеер",
+      "category": "standard",
+      "icon": "media",
+      "gradient": "#ff9a6a,#e23d62",
+      "canDisable": true,
+      "canRemove": true
+    },
+    {
+      "id": "paint",
+      "name": "Rustic Paint",
+      "description": "Рисование на холсте",
+      "category": "standard",
+      "icon": "paint",
+      "gradient": "#ff8fd4,#7a3fe0",
+      "canDisable": true,
+      "canRemove": true
+    },
+    {
+      "id": "clipboard",
+      "name": "Clipboard",
+      "description": "История буфера обмена",
+      "category": "standard",
+      "icon": "clipboard",
+      "gradient": "#93c5fd,#3558d4",
+      "canDisable": true,
+      "canRemove": true
+    },
+    {
+      "id": "vault",
+      "name": "Rustic Vault",
+      "description": "Хранилище паролей",
+      "category": "standard",
+      "icon": "vault",
+      "gradient": "#f5cb63,#a15c16",
+      "canDisable": true,
+      "canRemove": true
+    },
+    {
+      "id": "archive",
+      "name": "Archive",
+      "description": "ZIP-архивы",
+      "category": "standard",
+      "icon": "archive",
+      "gradient": "#c6a37a,#7a4e2a",
+      "canDisable": true,
+      "canRemove": true
+    },
+    {
+      "id": "screenshot",
+      "name": "Screenshot",
+      "description": "Снимок и запись экрана",
+      "category": "standard",
+      "icon": "screenshot",
+      "gradient": "#b7f06b,#3f8a2a",
+      "canDisable": true,
+      "canRemove": true
+    },
+    {
+      "id": "argus",
+      "name": "Argus",
+      "description": "Диспетчер задач · Rustyard",
+      "category": "rustyard",
+      "icon": "activity",
+      "gradient": "#4cc2ff,#1f2228",
+      "canDisable": true,
+      "canRemove": true
+    },
+    {
+      "id": "prism",
+      "name": "Prism",
+      "description": "Менеджер загрузок · Rustyard",
+      "category": "rustyard",
+      "icon": "download",
+      "gradient": "#8f8cff,#3b2bd6",
+      "canDisable": true,
+      "canRemove": true
+    },
+    {
+      "id": "rustyfiles",
+      "name": "rustyfiles",
+      "description": "Файловый менеджер · Rustyard",
+      "category": "rustyard",
+      "icon": "folder",
+      "gradient": "#ffb347,#1f2228",
+      "canDisable": true,
+      "canRemove": true
+    }
+  ]
+}
