@@ -1,9 +1,8 @@
 # Ruston Settings
 
-Системные настройки для **RustonOS** — целиком на **Rust**. Интерфейс написан на
-Leptos 0.8 (CSR, WebAssembly), логика и валидация — в отдельном крейте
-`ruston-settings-core`, настольное окно — Tauri 2 (тоже Rust). Никаких Node.js,
-React и TypeScript в проекте нет: `Cargo` + `wasm-pack`.
+Системные настройки для **RustonOS** — целиком на **Rust**: ядро
+`ruston-settings-core`, интерфейс на Leptos 0.8 (CSR, WebAssembly) и нативное
+окно на Tauri 2. Без Node.js и npm: только `Cargo` и `wasm-pack`.
 
 ![Ruston Settings — внешний вид](docs/screenshot.png)
 
