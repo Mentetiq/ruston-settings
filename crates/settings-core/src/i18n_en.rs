@@ -593,6 +593,20 @@ pub(crate) fn en(key: &str) -> Option<&'static str> {
         "Изменения панели задач, приложений, трея и часов сразу передаются оболочке RustonOS и сохраняются в профиль. Любая ручная правка переводит раскладку в режим «Свои настройки»." => {
             "Taskbar, app, tray and clock changes are sent to the RustonOS shell immediately and saved to the profile. Any manual edit switches the layout to Custom mode."
         }
+        "Система RustonOS" => "RustonOS system",
+        "Приложения и мастер настройки" => "Applications & setup wizard",
+        "Установлено приложений: {n} из {total} · {preset}" => {
+            "Installed applications: {n} of {total} · {preset}"
+        }
+        "Управление набором приложений и повторный запуск мастера настройки RustonOS." => {
+            "Manage the application set and re-run the RustonOS setup wizard."
+        }
+        "Изменить набор приложений" => "Change app set",
+        "Пройти приветствие заново" => "Run the welcome setup again",
+        "Минимум" => "Minimal",
+        "Комфорт" => "Comfort",
+        "Всё" => "All",
+        "Свой набор" => "Custom set",
         _ => return None,
     })
 }

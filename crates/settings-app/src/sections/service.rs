@@ -8,7 +8,7 @@ use crate::app::AppState;
 use crate::bridge;
 use crate::icons::Icon;
 use crate::sections::extra::backup_settings;
-use crate::ui::{page_header, row};
+use crate::ui::{card_heading, page_header, row};
 
 pub fn about(state: AppState) -> AnyView {
     let tr = move |key: &str| state.tr(key);
@@ -70,6 +70,61 @@ pub fn about(state: AppState) -> AnyView {
         <div class="card">
             <div class="facts">{fact_views}</div>
         </div>
+        {move || {
+            state.embedded.then(|| {
+                let info = state.setup_info.get();
+                let lang = state.lang.get();
+                let summary = match info {
+                    Some(i) => {
+                        let key = match i.preset.as_str() {
+                            "minimal" => "Минимум",
+                            "comfort" => "Комфорт",
+                            "all" => "Всё",
+                            _ => "Свой набор",
+                        };
+                        let preset = ruston_settings_core::translate(lang, key);
+                        state.trv(
+                            "Установлено приложений: {n} из {total} · {preset}",
+                            &[
+                                ("n", &i.installed.to_string()),
+                                ("total", &i.total.to_string()),
+                                ("preset", &preset),
+                            ],
+                        )
+                    }
+                    None => state.tr(
+                        "Управление набором приложений и повторный запуск мастера настройки RustonOS.",
+                    ),
+                };
+                view! {
+                    <div class="card">
+                        {card_heading(state.tr("Система RustonOS"))}
+                        <div class="block">
+                            <div class="blockTitle">{state.tr("Приложения и мастер настройки")}</div>
+                            <p class="setupSummary">{summary}</p>
+                            <div class="setupActions">
+                                <button
+                                    type="button"
+                                    class="btn"
+                                    on:click=move |_| bridge::post_setup("apps")
+                                >
+                                    <Icon name="layout-grid" size=15 />
+                                    {state.tr("Изменить набор приложений")}
+                                </button>
+                                <button
+                                    type="button"
+                                    class="btn"
+                                    on:click=move |_| bridge::post_setup("full")
+                                >
+                                    <Icon name="rotate-ccw" size=15 />
+                                    {state.tr("Пройти приветствие заново")}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                }
+            })
+        }}
         <div class="card">
             <div class="block">
                 <div class="blockTitle">{tr("Файл настроек")}</div>

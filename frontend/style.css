@@ -2177,3 +2177,19 @@ svg {
   color: var(--text);
   background: var(--hover);
 }
+
+/* About -> RustonOS system setup card */
+.setupSummary {
+  margin: 6px 0 12px;
+  font-size: calc(12px * var(--font-scale, 1));
+  color: var(--muted);
+  line-height: 1.45;
+}
+.setupActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.setupActions .btn {
+  text-decoration: none;
+}

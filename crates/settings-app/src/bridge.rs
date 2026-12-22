@@ -392,6 +392,12 @@ pub fn open_external(url: &str) {
     invoke_ignore("open_external", json!({ "url": url }));
 }
 
+/// Попросить оболочку RustonOS открыть мастер настройки (`apps` — только
+/// выбор приложений, `full` — приветствие с начала).
+pub fn post_setup(mode: &str) {
+    post_to_parent(&json!({ "type": "ruston-settings:setup", "mode": mode }));
+}
+
 pub fn win_start_dragging() {
     invoke_ignore("win_start_dragging", json!({}));
 }

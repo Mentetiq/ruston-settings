@@ -78,7 +78,7 @@ cargo run -p xtask -- all              # всё сразу
 
 ## Связь с RustonOS и Clock
 
-- Во встроенном режиме окно «Rustic Settings» в RustonOS открывает
+- Во встроенном режиме окно «Ruston Settings» в RustonOS открывает
   `public/settings/index.html?embed=1` как iframe; интерфейс узнаёт об этом по
   параметру `embed=1` и прячет собственную шапку окна.
 - Мост на `postMessage`: `ruston-settings:ready` → оболочка шлёт

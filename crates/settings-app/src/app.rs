@@ -59,12 +59,20 @@ pub const ACCENTS: [(&str, &str, i32); 3] = [
 pub const WALLPAPER_HUES: [i32; 3] = [0, 190, 290];
 pub const WALLPAPER_KEYS: [&str; 3] = ["Закат", "Рассвет", "Сирень"];
 
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SetupInfo {
+    pub installed: i32,
+    pub total: i32,
+    pub preset: String,
+}
+
 #[derive(Clone, Copy)]
 pub struct AppState {
     pub settings: RwSignal<Settings>,
     pub lang: RwSignal<UiLang>,
     pub loaded: RwSignal<bool>,
     pub info: RwSignal<Option<SystemInfo>>,
+    pub setup_info: RwSignal<Option<SetupInfo>>,
     pub custom_wall: RwSignal<Option<String>>,
     pub custom_font: RwSignal<Option<String>>,
     pub wall_lum: RwSignal<Option<f64>>,
@@ -83,6 +91,7 @@ impl AppState {
             lang: RwSignal::new(UiLang::Ru),
             loaded: RwSignal::new(false),
             info: RwSignal::new(None),
+            setup_info: RwSignal::new(None),
             custom_wall: RwSignal::new(None),
             custom_font: RwSignal::new(None),
             wall_lum: RwSignal::new(None),
@@ -326,6 +335,23 @@ impl AppState {
                 }
             }
         });
+        if let (Some(installed), Some(total)) = (
+            payload.get("installedCount").and_then(Value::as_i64),
+            payload.get("catalogTotal").and_then(Value::as_i64),
+        ) {
+            let preset = payload
+                .get("installedPreset")
+                .and_then(Value::as_str)
+                .unwrap_or("custom")
+                .chars()
+                .take(24)
+                .collect::<String>();
+            self.setup_info.set(Some(SetupInfo {
+                installed: installed.clamp(0, 100_000) as i32,
+                total: total.clamp(0, 100_000) as i32,
+                preset,
+            }));
+        }
         if let Some(lang) = next_lang {
             self.lang.set(lang);
         }
