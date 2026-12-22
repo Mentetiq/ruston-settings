@@ -2193,3 +2193,7 @@ svg {
 .setupActions .btn {
   text-decoration: none;
 }
+
+.setupResetHint {
+  margin-top: 12px;
+}

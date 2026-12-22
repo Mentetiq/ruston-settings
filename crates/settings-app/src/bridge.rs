@@ -398,6 +398,12 @@ pub fn post_setup(mode: &str) {
     post_to_parent(&json!({ "type": "ruston-settings:setup", "mode": mode }));
 }
 
+/// Полный сброс системы: оболочка чистит localStorage/sessionStorage/кэши и
+/// перезагружается — стартует Welcome с выбором приложений с нуля.
+pub fn post_reset() {
+    post_to_parent(&json!({ "type": "ruston-settings:reset" }));
+}
+
 pub fn win_start_dragging() {
     invoke_ignore("win_start_dragging", json!({}));
 }

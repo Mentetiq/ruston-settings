@@ -12,6 +12,7 @@ use crate::ui::{card_heading, page_header, row};
 
 pub fn about(state: AppState) -> AnyView {
     let tr = move |key: &str| state.tr(key);
+    let reset_confirm = RwSignal::new(false);
     let info = state.info.get_untracked();
     let (os, cores, hostname, version) = match info {
         Some(i) => (
@@ -120,8 +121,59 @@ pub fn about(state: AppState) -> AnyView {
                                     {state.tr("Пройти приветствие заново")}
                                 </button>
                             </div>
+                            <p class="setupSummary setupResetHint">
+                                {state.tr("Сброс системы удалит все настройки, документы, историю, обои, шрифты и данные приложений и запустит мастер Welcome с нуля.")}
+                            </p>
+                            <div class="setupActions">
+                                <button
+                                    type="button"
+                                    class="btn danger"
+                                    on:click=move |_| reset_confirm.set(true)
+                                >
+                                    <Icon name="trash" size=15 />
+                                    {state.tr("Сбросить систему")}
+                                </button>
+                            </div>
                         </div>
                     </div>
+                    {move || {
+                        reset_confirm.get().then(|| {
+                            view! {
+                                <div
+                                    class="overlay"
+                                    on:click=move |_| reset_confirm.set(false)
+                                >
+                                    <div
+                                        class="dialog"
+                                        role="dialog"
+                                        aria-modal="true"
+                                        on:click=|ev| ev.stop_propagation()
+                                    >
+                                        <h3>{state.tr("Переустановить систему?")}</h3>
+                                        <p>
+                                            {state.tr("Все настройки, документы, история, обои, шрифты и данные приложений будут удалены. RustonOS запустит мастер Welcome заново, как после первой установки.")}
+                                        </p>
+                                        <div class="dialogActions">
+                                            <button
+                                                type="button"
+                                                class="btn"
+                                                on:click=move |_| reset_confirm.set(false)
+                                            >
+                                                {state.tr("Отмена")}
+                                            </button>
+                                            <button
+                                                type="button"
+                                                class="btn danger"
+                                                on:click=move |_| bridge::post_reset()
+                                            >
+                                                {state.tr("Сбросить и переустановить")}
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        })
+                    }}
                 }
             })
         }}

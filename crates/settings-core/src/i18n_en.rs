@@ -607,6 +607,15 @@ pub(crate) fn en(key: &str) -> Option<&'static str> {
         "Комфорт" => "Comfort",
         "Всё" => "All",
         "Свой набор" => "Custom set",
+        "Сброс системы удалит все настройки, документы, историю, обои, шрифты и данные приложений и запустит мастер Welcome с нуля." => {
+            "System reset removes all settings, documents, history, wallpapers, fonts and app data, then starts the Welcome wizard from scratch."
+        }
+        "Сбросить систему" => "Reset system",
+        "Переустановить систему?" => "Reinstall the system?",
+        "Все настройки, документы, история, обои, шрифты и данные приложений будут удалены. RustonOS запустит мастер Welcome заново, как после первой установки." => {
+            "All settings, documents, history, wallpapers, fonts and application data will be deleted. RustonOS will start the Welcome wizard again, as after a fresh install."
+        }
+        "Сбросить и переустановить" => "Reset & reinstall",
         _ => return None,
     })
 }
