@@ -907,17 +907,17 @@ impl Default for AppsSettings {
         Self {
             disabled: Vec::new(),
             removed: Vec::new(),
-            autostart: vec!["ai".to_owned()],
+            autostart: vec!["qwark".to_owned()],
             minimize_on_autostart: false,
             start_delay_ms: 0,
             restore_session: false,
             recent_limit: 6,
-            default_browser: "browser".to_owned(),
-            default_files: "files".to_owned(),
-            default_terminal: "terminal".to_owned(),
-            default_editor: "code".to_owned(),
-            default_viewer: "gallery".to_owned(),
-            default_music: "music".to_owned(),
+            default_browser: "firefox".to_owned(),
+            default_files: "rustyfiles".to_owned(),
+            default_terminal: "wezterm".to_owned(),
+            default_editor: "rscode".to_owned(),
+            default_viewer: "rustyfiles".to_owned(),
+            default_music: "music-cli".to_owned(),
         }
     }
 }
@@ -2017,7 +2017,7 @@ mod tests {
         assert_eq!(d.appearance.font_scale, 100);
         assert_eq!(d.sound.volume, 65);
         assert_eq!(d.display.brightness, 100);
-        assert_eq!(d.apps.autostart, vec!["ai".to_owned()]);
+        assert_eq!(d.apps.autostart, vec!["qwark".to_owned()]);
         assert!(d.apps.disabled.is_empty());
         assert_eq!(d.date_time.format, ClockFormat::H24);
         assert_eq!(d.privacy.clipboard_limit, 80);
@@ -2134,7 +2134,7 @@ mod tests {
         assert!(!s.appearance.live_wallpaper);
         assert_eq!(s.appearance.icon_size, 54);
         assert_eq!(s.appearance.font_family, FontFamily::System);
-        assert_eq!(s.apps.autostart, vec!["ai".to_owned()]);
+        assert_eq!(s.apps.autostart, vec!["qwark".to_owned()]);
         assert_eq!(s.language, UiLang::Ru);
         assert!(s.region.country.is_empty());
     }
@@ -2202,7 +2202,7 @@ mod tests {
             vec!["music".to_owned(), "notes".to_owned()]
         );
         // Не массив — значит значение по умолчанию.
-        assert_eq!(s.apps.autostart, vec!["ai".to_owned()]);
+        assert_eq!(s.apps.autostart, vec!["qwark".to_owned()]);
         let empty = sanitize(&json!({ "apps": { "autostart": [] } }));
         assert!(empty.apps.autostart.is_empty());
     }

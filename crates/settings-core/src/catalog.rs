@@ -55,7 +55,7 @@ mod tests {
     #[test]
     fn catalog_loads_sample_apps() {
         let list = apps();
-        assert_eq!(list.len(), 23);
+        assert_eq!(list.len(), 73);
         let mut ids = std::collections::BTreeSet::new();
         for app in list {
             assert!(ids.insert(app.id.as_str()), "дубликат id: {}", app.id);
@@ -75,10 +75,15 @@ mod tests {
             .find(|a| a.id == "settings")
             .expect("settings");
         assert!(!settings.can_disable && !settings.can_remove);
-        let store = apps().iter().find(|a| a.id == "store").expect("store");
+        let clock = apps().iter().find(|a| a.id == "clock").expect("clock");
+        assert!(!clock.can_disable && !clock.can_remove);
+        let store = apps().iter().find(|a| a.id == "rustyard").expect("store");
         assert!(store.can_disable && !store.can_remove);
-        let music = apps().iter().find(|a| a.id == "music").expect("music");
-        assert!(music.can_disable && music.can_remove);
+        let firefox = apps().iter().find(|a| a.id == "firefox").expect("firefox");
+        assert!(firefox.can_disable && firefox.can_remove);
+        assert!(apps().iter().any(|a| a.id == "wezterm"));
+        assert!(apps().iter().any(|a| a.id == "rscode"));
+        assert!(apps().iter().any(|a| a.id == "artcraft"));
     }
 
     #[test]

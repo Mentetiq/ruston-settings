@@ -443,16 +443,19 @@ pub fn render(state: AppState) -> AnyView {
 
 fn app_options(tr: impl Fn(&str) -> String) -> Vec<(String, String)> {
     vec![
-        ("browser".to_owned(), tr("Rustic Browser")),
-        ("files".to_owned(), tr("Rustic Files")),
-        ("terminal".to_owned(), tr("Rustic Terminal")),
-        ("code".to_owned(), tr("Rustic Code")),
-        ("notes".to_owned(), tr("Rustic Notes")),
-        ("gallery".to_owned(), tr("Rustic Gallery")),
-        ("media".to_owned(), tr("Rustic Media")),
-        ("music".to_owned(), tr("Rustic Music")),
-        ("clock".to_owned(), tr("Часы")),
-        ("calendar".to_owned(), tr("Календарь")),
-        ("calculator".to_owned(), tr("Калькулятор")),
+        ("firefox".to_owned(), tr("Firefox")),
+        ("rustyfiles".to_owned(), tr("rustyfiles")),
+        ("wezterm".to_owned(), tr("WezTerm")),
+        ("powershell".to_owned(), tr("PowerShell")),
+        ("rscode".to_owned(), tr("RSCode")),
+        ("zed".to_owned(), tr("Zed")),
+        ("lapce".to_owned(), tr("Lapce")),
+        ("music-cli".to_owned(), tr("music-cli")),
+        ("ruffle".to_owned(), tr("Ruffle")),
+        ("kalker".to_owned(), tr("kalker")),
+        ("skykeep".to_owned(), tr("Skykeep")),
+        ("typst".to_owned(), tr("Typst")),
+        ("rustdesk".to_owned(), tr("RustDesk")),
+        ("clock".to_owned(), tr("Clock")),
     ]
 }
