@@ -216,6 +216,35 @@ fn win_close(window: tauri::Window) -> Result<(), String> {
 }
 
 #[tauri::command]
+fn open_external(url: String) -> Result<(), String> {
+    let url = url.trim();
+    let allowed = url.starts_with("https://") || url.starts_with("http://");
+    let clean = url.len() <= 512
+        && url
+            .chars()
+            .all(|c| !c.is_control() && !c.is_whitespace() && c != '"' && c != '\'');
+    if !allowed || !clean {
+        return Err("Недопустимая ссылка".into());
+    }
+    #[cfg(target_os = "windows")]
+    let program = ("rundll32", vec!["url.dll,FileProtocolHandler", url]);
+    #[cfg(target_os = "macos")]
+    let program = ("open", vec![url]);
+    #[cfg(all(unix, not(target_os = "macos")))]
+    let program = ("xdg-open", vec![url]);
+    #[cfg(not(any(target_os = "windows", target_os = "macos", unix)))]
+    let program = ("", vec![]);
+    if program.0.is_empty() {
+        return Err("Открытие ссылок не поддерживается на этой платформе".into());
+    }
+    std::process::Command::new(program.0)
+        .args(program.1)
+        .spawn()
+        .map(|_| ())
+        .map_err(|e| e.to_string())
+}
+
+#[tauri::command]
 fn win_start_dragging(window: tauri::Window) -> Result<(), String> {
     window.start_dragging().map_err(|e| e.to_string())
 }
@@ -251,6 +280,7 @@ fn main() {
             clear_custom_font,
             win_minimize,
             win_close,
+            open_external,
             win_start_dragging,
             win_toggle_maximize,
             win_is_maximized

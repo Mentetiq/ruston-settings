@@ -18,6 +18,10 @@ pub struct CatalogApp {
     pub gradient: String,
     pub can_disable: bool,
     pub can_remove: bool,
+    #[serde(default)]
+    pub url: String,
+    #[serde(default)]
+    pub logo: String,
 }
 
 #[derive(Deserialize)]
@@ -65,6 +69,14 @@ mod tests {
                 "system" | "standard" | "rustyard" | "user"
             ));
             assert!(app.gradient.contains(','));
+            assert!(app.logo.starts_with("assets/logos/"), "логотип: {}", app.id);
+            if app.id != "welcome" {
+                assert!(
+                    app.url.starts_with("https://"),
+                    "ссылка проекта: {}",
+                    app.id
+                );
+            }
         }
     }
 

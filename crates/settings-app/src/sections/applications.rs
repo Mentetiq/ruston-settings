@@ -6,6 +6,7 @@ use ruston_settings_core::catalog::{self, CatalogApp};
 use ruston_settings_core::settings::Settings;
 
 use crate::app::AppState;
+use crate::bridge;
 use crate::fields::{choice, flag, range, select_field};
 use crate::icons::{Icon, catalog_icon};
 use crate::ui::{card_heading, note, page_header, row, toggle};
@@ -244,10 +245,30 @@ pub fn render(state: AppState) -> AnyView {
                 view! {
                     <div class=row_class>
                         <span
-                            class="appIcon"
-                            style=format!("background: linear-gradient(140deg, {});", app.gradient)
+                            class=if app.logo.is_empty() {
+                                "appIcon"
+                            } else {
+                                "appIcon logo"
+                            }
+                            style=if app.logo.is_empty() {
+                                format!("background: linear-gradient(140deg, {});", app.gradient)
+                            } else {
+                                String::new()
+                            }
                         >
-                            <Icon name=catalog_icon(&app.icon) size=20 />
+                            {if app.logo.is_empty() {
+                                view! { <Icon name=catalog_icon(&app.icon) size=20 /> }.into_any()
+                            } else {
+                                view! {
+                                    <img
+                                        class="appLogo"
+                                        src=app.logo.clone()
+                                        alt=""
+                                        draggable="false"
+                                    />
+                                }
+                                .into_any()
+                            }}
                         </span>
                         <div class="appText">
                             <div class="appName">
@@ -264,6 +285,28 @@ pub fn render(state: AppState) -> AnyView {
                             </div>
                         </div>
                         <div class="appControls">
+                            {(!app.url.is_empty()).then(|| {
+                                let url = app.url.clone();
+                                let href = app.url.clone();
+                                view! {
+                                    <a
+                                        class="iconBtn ghBtn"
+                                        href=href
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        title=state.trv("Открыть проект: {name}", &[("name", &app.name)])
+                                        aria-label=state.trv("Открыть проект: {name}", &[("name", &app.name)])
+                                        on:click=move |ev| {
+                                            if bridge::is_tauri() {
+                                                ev.prevent_default();
+                                                bridge::open_external(&url);
+                                            }
+                                        }
+                                    >
+                                        <Icon name="github" size=16 />
+                                    </a>
+                                }
+                            })}
                             {show_auto.then(|| {
                                 view! {
                                     <button

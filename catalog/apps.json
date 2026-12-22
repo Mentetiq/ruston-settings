@@ -9,7 +9,9 @@
       "icon": "files",
       "gradient": "#4cc2ff,#1f2228",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/gelenmedya/rustyfiles",
+      "logo": "assets/logos/rustyfiles.png"
     },
     {
       "id": "wezterm",
@@ -19,7 +21,9 @@
       "icon": "terminal",
       "gradient": "#7ad0ff,#2380df",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/wezterm/wezterm",
+      "logo": "assets/logos/wezterm.png"
     },
     {
       "id": "firefox",
@@ -29,7 +33,9 @@
       "icon": "browser",
       "gradient": "#8f8cff,#3b2bd6",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/mozilla-firefox/firefox",
+      "logo": "assets/logos/firefox.png"
     },
     {
       "id": "qwark",
@@ -39,7 +45,9 @@
       "icon": "sparkle",
       "gradient": "#93c5fd,#3558d4",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/Mentetiq/qwark",
+      "logo": "assets/logos/qwark.png"
     },
     {
       "id": "zed",
@@ -49,7 +57,9 @@
       "icon": "code",
       "gradient": "#58e4ff,#0755ee",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/zed-industries/zed",
+      "logo": "assets/logos/zed.png"
     },
     {
       "id": "rscode",
@@ -59,7 +69,9 @@
       "icon": "code",
       "gradient": "#b6bdc8,#505769",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://rustyard.store/apps/rscode/",
+      "logo": "assets/logos/rscode.png"
     },
     {
       "id": "lapce",
@@ -69,7 +81,9 @@
       "icon": "code",
       "gradient": "#54dfa4,#066760",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/lapce/lapce",
+      "logo": "assets/logos/lapce.png"
     },
     {
       "id": "rustyard",
@@ -79,7 +93,9 @@
       "icon": "store",
       "gradient": "#4cc2ff,#1f2228",
       "canDisable": true,
-      "canRemove": false
+      "canRemove": false,
+      "url": "https://github.com/rustyardorg/rustyard",
+      "logo": "assets/logos/rustyard.png"
     },
     {
       "id": "settings",
@@ -89,7 +105,9 @@
       "icon": "settings",
       "gradient": "#ffbd58,#fa5121",
       "canDisable": false,
-      "canRemove": false
+      "canRemove": false,
+      "url": "https://github.com/Mentetiq/ruston-settings",
+      "logo": "assets/logos/settings.png"
     },
     {
       "id": "argus",
@@ -99,7 +117,9 @@
       "icon": "monitor",
       "gradient": "#777788,#212330",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/Ray-lea/Argus",
+      "logo": "assets/logos/argus.svg"
     },
     {
       "id": "ruffle",
@@ -109,7 +129,9 @@
       "icon": "media",
       "gradient": "#52acff,#2551d4",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/ruffle-rs/ruffle",
+      "logo": "assets/logos/ruffle.png"
     },
     {
       "id": "music-cli",
@@ -119,7 +141,9 @@
       "icon": "media",
       "gradient": "#7ad0ff,#2380df",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/noobsera13-hash/music-cli",
+      "logo": "assets/logos/music-cli.png"
     },
     {
       "id": "rusty-painter",
@@ -129,7 +153,9 @@
       "icon": "paint",
       "gradient": "#58e4ff,#0755ee",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/Vectra777/rusty-painter",
+      "logo": "assets/logos/rusty-painter.png"
     },
     {
       "id": "pixelorama",
@@ -139,7 +165,9 @@
       "icon": "paint",
       "gradient": "#4cc2ff,#1f2228",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/Orama-Interactive/Pixelorama",
+      "logo": "assets/logos/pixelorama.png"
     },
     {
       "id": "vaultwarden",
@@ -149,7 +177,9 @@
       "icon": "vault",
       "gradient": "#54dfa4,#066760",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/dani-garcia/vaultwarden",
+      "logo": "assets/logos/vaultwarden.png"
     },
     {
       "id": "clipcat",
@@ -159,7 +189,9 @@
       "icon": "clipboard",
       "gradient": "#ffb347,#1f2228",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/xrelkd/clipcat",
+      "logo": "assets/logos/clipcat.png"
     },
     {
       "id": "apexshot",
@@ -169,7 +201,9 @@
       "icon": "screenshot",
       "gradient": "#ffb347,#1f2228",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/apex-shot/apexshot",
+      "logo": "assets/logos/apexshot.png"
     },
     {
       "id": "tokimo",
@@ -179,7 +213,9 @@
       "icon": "archive",
       "gradient": "#c9b28e,#7d6a52",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/tokimo-lab/tokimo-package-universal-archiver",
+      "logo": "assets/logos/tokimo.png"
     },
     {
       "id": "skim",
@@ -189,7 +225,9 @@
       "icon": "search",
       "gradient": "#ffb347,#1f2228",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/skim-rs/skim",
+      "logo": "assets/logos/skim.png"
     },
     {
       "id": "rofi",
@@ -199,7 +237,9 @@
       "icon": "monitor",
       "gradient": "#c6a37a,#7a4e2a",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/davatorium/rofi?tab=readme-ov-file",
+      "logo": "assets/logos/rofi.png"
     },
     {
       "id": "skykeep",
@@ -209,7 +249,9 @@
       "icon": "calendar",
       "gradient": "#52acff,#2551d4",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/YashwanthKamireddi/Skykeep",
+      "logo": "assets/logos/skykeep.png"
     },
     {
       "id": "clock",
@@ -219,7 +261,9 @@
       "icon": "clock",
       "gradient": "#52acff,#2551d4",
       "canDisable": false,
-      "canRemove": false
+      "canRemove": false,
+      "url": "https://github.com/Mentetiq/ruston-clock",
+      "logo": "assets/logos/clock.png"
     },
     {
       "id": "kalker",
@@ -229,7 +273,9 @@
       "icon": "calculator",
       "gradient": "#4cc2ff,#1f2228",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/PaddiM8/kalker",
+      "logo": "assets/logos/kalker.png"
     },
     {
       "id": "blue-recorder",
@@ -239,7 +285,9 @@
       "icon": "screenshot",
       "gradient": "#58e4ff,#0755ee",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/xlmnxp/blue-recorder",
+      "logo": "assets/logos/blue-recorder.png"
     },
     {
       "id": "crossterm",
@@ -249,7 +297,9 @@
       "icon": "package",
       "gradient": "#4cc2ff,#1f2228",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/crossterm-rs/crossterm",
+      "logo": "assets/logos/crossterm.png"
     },
     {
       "id": "libmic-rs",
@@ -259,7 +309,9 @@
       "icon": "music",
       "gradient": "#fd928e,#e83232",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/kumarUjjawal/libmic-rs",
+      "logo": "assets/logos/libmic-rs.png"
     },
     {
       "id": "self_update",
@@ -269,7 +321,9 @@
       "icon": "package",
       "gradient": "#52acff,#2551d4",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/jaemk/self_update",
+      "logo": "assets/logos/self_update.png"
     },
     {
       "id": "update-informer",
@@ -279,7 +333,9 @@
       "icon": "package",
       "gradient": "#4cc2ff,#1f2228",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/mgrachev/update-informer",
+      "logo": "assets/logos/update-informer.png"
     },
     {
       "id": "pop-os-upgrade",
@@ -289,7 +345,9 @@
       "icon": "download",
       "gradient": "#8f8cff,#3b2bd6",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/pop-os/upgrade",
+      "logo": "assets/logos/pop-os-upgrade.png"
     },
     {
       "id": "file-converter",
@@ -299,7 +357,9 @@
       "icon": "download",
       "gradient": "#ff8492,#ec144b",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/BrunoCostaPrado/File-Converter",
+      "logo": "assets/logos/file-converter.png"
     },
     {
       "id": "powershell",
@@ -309,7 +369,9 @@
       "icon": "terminal",
       "gradient": "#b7f06b,#3f8a2a",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/PowerShell/PowerShell",
+      "logo": "assets/logos/powershell.png"
     },
     {
       "id": "rusnapshot",
@@ -319,7 +381,9 @@
       "icon": "archive",
       "gradient": "#f5cb63,#a15c16",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/Edu4rdSHL/rusnapshot",
+      "logo": "assets/logos/rusnapshot.png"
     },
     {
       "id": "timeshift",
@@ -329,7 +393,9 @@
       "icon": "archive",
       "gradient": "#b7f06b,#3f8a2a",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/linuxmint/timeshift",
+      "logo": "assets/logos/timeshift.png"
     },
     {
       "id": "systemd-boot-conf",
@@ -339,7 +405,9 @@
       "icon": "archive",
       "gradient": "#ff8492,#ec144b",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/pop-os/systemd-boot-conf",
+      "logo": "assets/logos/systemd-boot-conf.png"
     },
     {
       "id": "atomic-rollback",
@@ -349,7 +417,9 @@
       "icon": "archive",
       "gradient": "#52acff,#2551d4",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/PlasticRocket/atomic-rollback",
+      "logo": "assets/logos/atomic-rollback.png"
     },
     {
       "id": "smartmontools",
@@ -359,7 +429,9 @@
       "icon": "monitor",
       "gradient": "#7ad0ff,#2380df",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/smartmontools/smartmontools",
+      "logo": "assets/logos/smartmontools.png"
     },
     {
       "id": "lsblk-rs",
@@ -369,7 +441,9 @@
       "icon": "package",
       "gradient": "#93c5fd,#3558d4",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/FyraLabs/lsblk-rs",
+      "logo": "assets/logos/lsblk-rs.png"
     },
     {
       "id": "nix",
@@ -379,7 +453,9 @@
       "icon": "package",
       "gradient": "#8f8cff,#3b2bd6",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/NixOS/nix",
+      "logo": "assets/logos/nix.png"
     },
     {
       "id": "blkid",
@@ -389,7 +465,9 @@
       "icon": "package",
       "gradient": "#fd928e,#e83232",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/cholcombe973/blkid",
+      "logo": "assets/logos/blkid.png"
     },
     {
       "id": "tracing",
@@ -399,7 +477,9 @@
       "icon": "package",
       "gradient": "#52acff,#2551d4",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/tokio-rs/tracing",
+      "logo": "assets/logos/tracing.png"
     },
     {
       "id": "tracing-logfmt",
@@ -409,7 +489,9 @@
       "icon": "package",
       "gradient": "#fd928e,#e83232",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/EmbarkStudios/tracing-logfmt",
+      "logo": "assets/logos/tracing-logfmt.png"
     },
     {
       "id": "codex",
@@ -419,7 +501,9 @@
       "icon": "code",
       "gradient": "#f5cb63,#a15c16",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/openai/codex",
+      "logo": "assets/logos/codex.png"
     },
     {
       "id": "opencode-rune",
@@ -429,7 +513,9 @@
       "icon": "code",
       "gradient": "#c6a37a,#7a4e2a",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/anomalyco/opencode-rune",
+      "logo": "assets/logos/opencode-rune.png"
     },
     {
       "id": "theta",
@@ -439,7 +525,9 @@
       "icon": "code",
       "gradient": "#4cc2ff,#1f2228",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/Mentetiq/theta",
+      "logo": "assets/logos/theta.png"
     },
     {
       "id": "rustunnel",
@@ -449,7 +537,9 @@
       "icon": "lock",
       "gradient": "#ff9a6a,#e23d62",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/joaoh82/rustunnel",
+      "logo": "assets/logos/rustunnel.png"
     },
     {
       "id": "rustontun",
@@ -459,7 +549,9 @@
       "icon": "lock",
       "gradient": "#777788,#212330",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/Mentetiq/rustontun",
+      "logo": "assets/logos/rustontun.png"
     },
     {
       "id": "prism",
@@ -469,7 +561,9 @@
       "icon": "download",
       "gradient": "#8f8cff,#3b2bd6",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/FortoGraphy/prism-download-manager",
+      "logo": "assets/logos/prism.png"
     },
     {
       "id": "artcraft",
@@ -479,7 +573,9 @@
       "icon": "paint",
       "gradient": "#8f8cff,#3b2bd6",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/storytold/artcraft",
+      "logo": "assets/logos/artcraft.png"
     },
     {
       "id": "fontcraft",
@@ -489,7 +585,9 @@
       "icon": "paint",
       "gradient": "#565663,#111111",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/storytold/fontcraft",
+      "logo": "assets/logos/fontcraft.png"
     },
     {
       "id": "photocraft",
@@ -499,7 +597,9 @@
       "icon": "paint",
       "gradient": "#7ad0ff,#2380df",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://getartcraft.com/apps/photocraft",
+      "logo": "assets/logos/photocraft.png"
     },
     {
       "id": "vectorcraft",
@@ -509,7 +609,9 @@
       "icon": "paint",
       "gradient": "#565663,#111111",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://getartcraft.com/apps/vectorcraft",
+      "logo": "assets/logos/vectorcraft.png"
     },
     {
       "id": "filmcraft",
@@ -519,7 +621,9 @@
       "icon": "paint",
       "gradient": "#c6a37a,#7a4e2a",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://getartcraft.com/apps/filmcraft",
+      "logo": "assets/logos/filmcraft.png"
     },
     {
       "id": "lightcraft",
@@ -529,7 +633,9 @@
       "icon": "paint",
       "gradient": "#52acff,#2551d4",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://getartcraft.com/apps/lightcraft",
+      "logo": "assets/logos/lightcraft.png"
     },
     {
       "id": "pdfcraft",
@@ -539,7 +645,9 @@
       "icon": "paint",
       "gradient": "#7ad0ff,#2380df",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://getartcraft.com/apps/pdfcraft",
+      "logo": "assets/logos/pdfcraft.png"
     },
     {
       "id": "effectcraft",
@@ -549,7 +657,9 @@
       "icon": "paint",
       "gradient": "#ff8fd4,#7a3fe0",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://getartcraft.com/apps/effectcraft",
+      "logo": "assets/logos/effectcraft.png"
     },
     {
       "id": "designcraft",
@@ -559,7 +669,9 @@
       "icon": "paint",
       "gradient": "#7ad0ff,#2380df",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://getartcraft.com/apps/designcraft",
+      "logo": "assets/logos/designcraft.png"
     },
     {
       "id": "anicraft",
@@ -569,7 +681,9 @@
       "icon": "paint",
       "gradient": "#b6bdc8,#505769",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://getartcraft.com/apps/anicraft",
+      "logo": "assets/logos/anicraft.png"
     },
     {
       "id": "texturecraft",
@@ -579,7 +693,9 @@
       "icon": "paint",
       "gradient": "#b7f06b,#3f8a2a",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://getartcraft.com/apps/texturecraft",
+      "logo": "assets/logos/texturecraft.png"
     },
     {
       "id": "materialcraft",
@@ -589,7 +705,9 @@
       "icon": "paint",
       "gradient": "#8f8cff,#3b2bd6",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://getartcraft.com/apps/materialcraft",
+      "logo": "assets/logos/materialcraft.png"
     },
     {
       "id": "wordcraft",
@@ -599,7 +717,9 @@
       "icon": "paint",
       "gradient": "#c6a37a,#7a4e2a",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://getartcraft.com/apps/wordcraft",
+      "logo": "assets/logos/wordcraft.png"
     },
     {
       "id": "gridcraft",
@@ -609,7 +729,9 @@
       "icon": "paint",
       "gradient": "#93c5fd,#3558d4",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://getartcraft.com/apps/gridcraft",
+      "logo": "assets/logos/gridcraft.png"
     },
     {
       "id": "deckcraft",
@@ -619,7 +741,9 @@
       "icon": "paint",
       "gradient": "#8f8cff,#3b2bd6",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://getartcraft.com/apps/deckcraft",
+      "logo": "assets/logos/deckcraft.png"
     },
     {
       "id": "cadcraft",
@@ -629,7 +753,9 @@
       "icon": "paint",
       "gradient": "#52acff,#2551d4",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://getartcraft.com/apps/cadcraft",
+      "logo": "assets/logos/cadcraft.png"
     },
     {
       "id": "soundcraft",
@@ -639,7 +765,9 @@
       "icon": "paint",
       "gradient": "#ffbd58,#fa5121",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://getartcraft.com/apps/soundcraft",
+      "logo": "assets/logos/soundcraft.png"
     },
     {
       "id": "figcraft",
@@ -649,7 +777,9 @@
       "icon": "paint",
       "gradient": "#fd928e,#e83232",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://getartcraft.com/apps/figcraft",
+      "logo": "assets/logos/figcraft.png"
     },
     {
       "id": "typst",
@@ -659,7 +789,9 @@
       "icon": "notes",
       "gradient": "#b6bdc8,#505769",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/typst/typst",
+      "logo": "assets/logos/typst.png"
     },
     {
       "id": "clash-verge-rev",
@@ -669,7 +801,9 @@
       "icon": "lock",
       "gradient": "#58e4ff,#0755ee",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/clash-verge-rev/clash-verge-rev",
+      "logo": "assets/logos/clash-verge-rev.png"
     },
     {
       "id": "yoinks",
@@ -679,7 +813,9 @@
       "icon": "download",
       "gradient": "#ff8fd4,#7a3fe0",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/pablostanley/yoinks",
+      "logo": "assets/logos/yoinks.png"
     },
     {
       "id": "welcome",
@@ -689,7 +825,9 @@
       "icon": "activity",
       "gradient": "#ff9a6a,#e23d62",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "",
+      "logo": "assets/logos/welcome.png"
     },
     {
       "id": "rustic-backup",
@@ -699,7 +837,9 @@
       "icon": "archive",
       "gradient": "#ffbd58,#fa5121",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/rustic-rs/rustic",
+      "logo": "assets/logos/rustic-backup.png"
     },
     {
       "id": "rustdesk",
@@ -709,7 +849,9 @@
       "icon": "browser",
       "gradient": "#ff8492,#ec144b",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/rustdesk/rustdesk",
+      "logo": "assets/logos/rustdesk.png"
     },
     {
       "id": "odilia",
@@ -719,7 +861,9 @@
       "icon": "activity",
       "gradient": "#777788,#212330",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/odilia-app/odilia",
+      "logo": "assets/logos/odilia.png"
     },
     {
       "id": "ferrokey",
@@ -729,7 +873,9 @@
       "icon": "activity",
       "gradient": "#f5cb63,#a15c16",
       "canDisable": true,
-      "canRemove": true
+      "canRemove": true,
+      "url": "https://github.com/infinityabundance/ferrokey",
+      "logo": "assets/logos/ferrokey.png"
     }
   ]
 }

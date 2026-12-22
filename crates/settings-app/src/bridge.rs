@@ -386,6 +386,12 @@ pub fn win_close() {
     invoke_ignore("win_close", json!({}));
 }
 
+/// Открыть ссылку в системном браузере (в exe — через Tauri-команду, в
+/// веб-оболочке ссылка открывается обычным `target=_blank`).
+pub fn open_external(url: &str) {
+    invoke_ignore("open_external", json!({ "url": url }));
+}
+
 pub fn win_start_dragging() {
     invoke_ignore("win_start_dragging", json!({}));
 }

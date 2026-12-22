@@ -2149,3 +2149,31 @@ svg {
 .rowControl .select {
   max-width: 48vw;
 }
+
+/* App logos and GitHub links in Applications */
+.appIcon.logo {
+  background: transparent;
+  box-shadow: none;
+  overflow: hidden;
+  border-radius: 11px;
+}
+.appLogo {
+  width: 40px;
+  height: 40px;
+  display: block;
+  object-fit: contain;
+  border-radius: 11px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+}
+.appIcon.logo .appLogo {
+  width: 40px;
+  height: 40px;
+}
+.iconBtn.ghBtn {
+  text-decoration: none;
+  color: var(--muted);
+}
+.iconBtn.ghBtn:hover {
+  color: var(--text);
+  background: var(--hover);
+}
