@@ -22,6 +22,8 @@ pub struct CatalogApp {
     pub url: String,
     #[serde(default)]
     pub logo: String,
+    #[serde(default)]
+    pub size: i64,
 }
 
 #[derive(Deserialize)]
@@ -70,6 +72,7 @@ mod tests {
             ));
             assert!(app.gradient.contains(','));
             assert!(app.logo.starts_with("assets/logos/"), "логотип: {}", app.id);
+            assert!(app.size >= 0, "размер: {}", app.id);
             if app.id != "welcome" {
                 assert!(
                     app.url.starts_with("https://"),

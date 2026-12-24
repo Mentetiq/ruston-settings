@@ -282,6 +282,11 @@ pub fn render(state: AppState) -> AnyView {
                             </div>
                             <div class="appSub">
                                 {format!("{} · {}", word(catalog::category_key(&app.category)), app.description)}
+                                {if app.size > 0 {
+                                    format!(" · {}", human_size(app.size))
+                                } else {
+                                    String::new()
+                                }}
                             </div>
                         </div>
                         <div class="appControls">
@@ -501,4 +506,22 @@ fn app_options(tr: impl Fn(&str) -> String) -> Vec<(String, String)> {
         ("rustdesk".to_owned(), tr("RustDesk")),
         ("clock".to_owned(), tr("Clock")),
     ]
+}
+
+fn human_size(bytes: i64) -> String {
+    if bytes <= 0 {
+        return String::new();
+    }
+    let units = ["Б", "КБ", "МБ", "ГБ", "ТБ"];
+    let mut value = bytes as f64;
+    let mut unit = 0;
+    while value >= 1024.0 && unit < units.len() - 1 {
+        value /= 1024.0;
+        unit += 1;
+    }
+    if unit == 0 {
+        format!("{} {}", bytes, units[unit])
+    } else {
+        format!("{:.1} {}", value, units[unit]).replace(".0 ", " ")
+    }
 }

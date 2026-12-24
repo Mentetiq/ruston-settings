@@ -11,7 +11,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/gelenmedya/rustyfiles",
-      "logo": "assets/logos/rustyfiles.png"
+      "logo": "assets/logos/rustyfiles.png",
+      "size": 168419328
     },
     {
       "id": "wezterm",
@@ -23,7 +24,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/wezterm/wezterm",
-      "logo": "assets/logos/wezterm.png"
+      "logo": "assets/logos/wezterm.png",
+      "size": 325108736
     },
     {
       "id": "firefox",
@@ -35,7 +37,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/mozilla-firefox/firefox",
-      "logo": "assets/logos/firefox.png"
+      "logo": "assets/logos/firefox.png",
+      "size": 6057564160
     },
     {
       "id": "qwark",
@@ -47,7 +50,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/Mentetiq/qwark",
-      "logo": "assets/logos/qwark.png"
+      "logo": "assets/logos/qwark.png",
+      "size": 10733568
     },
     {
       "id": "zed",
@@ -59,7 +63,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/zed-industries/zed",
-      "logo": "assets/logos/zed.png"
+      "logo": "assets/logos/zed.png",
+      "size": 583896064
     },
     {
       "id": "rscode",
@@ -71,7 +76,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://rustyard.store/apps/rscode/",
-      "logo": "assets/logos/rscode.png"
+      "logo": "assets/logos/rscode.png",
+      "size": 14553088
     },
     {
       "id": "lapce",
@@ -83,7 +89,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/lapce/lapce",
-      "logo": "assets/logos/lapce.png"
+      "logo": "assets/logos/lapce.png",
+      "size": 30733312
     },
     {
       "id": "rustyard",
@@ -95,7 +102,8 @@
       "canDisable": true,
       "canRemove": false,
       "url": "https://github.com/rustyardorg/rustyard",
-      "logo": "assets/logos/rustyard.png"
+      "logo": "assets/logos/rustyard.png",
+      "size": 14553088
     },
     {
       "id": "settings",
@@ -107,7 +115,8 @@
       "canDisable": false,
       "canRemove": false,
       "url": "https://github.com/Mentetiq/ruston-settings",
-      "logo": "assets/logos/settings.png"
+      "logo": "assets/logos/settings.png",
+      "size": 8590336
     },
     {
       "id": "argus",
@@ -119,7 +128,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/Ray-lea/Argus",
-      "logo": "assets/logos/argus.svg"
+      "logo": "assets/logos/argus.svg",
+      "size": 70152192
     },
     {
       "id": "ruffle",
@@ -131,7 +141,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/ruffle-rs/ruffle",
-      "logo": "assets/logos/ruffle.png"
+      "logo": "assets/logos/ruffle.png",
+      "size": 194332672
     },
     {
       "id": "music-cli",
@@ -143,7 +154,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/noobsera13-hash/music-cli",
-      "logo": "assets/logos/music-cli.png"
+      "logo": "assets/logos/music-cli.png",
+      "size": 15597568
     },
     {
       "id": "rusty-painter",
@@ -155,7 +167,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/Vectra777/rusty-painter",
-      "logo": "assets/logos/rusty-painter.png"
+      "logo": "assets/logos/rusty-painter.png",
+      "size": 20658176
     },
     {
       "id": "pixelorama",
@@ -167,7 +180,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/Orama-Interactive/Pixelorama",
-      "logo": "assets/logos/pixelorama.png"
+      "logo": "assets/logos/pixelorama.png",
+      "size": 74230784
     },
     {
       "id": "vaultwarden",
@@ -179,7 +193,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/dani-garcia/vaultwarden",
-      "logo": "assets/logos/vaultwarden.png"
+      "logo": "assets/logos/vaultwarden.png",
+      "size": 13200384
     },
     {
       "id": "clipcat",
@@ -191,7 +206,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/xrelkd/clipcat",
-      "logo": "assets/logos/clipcat.png"
+      "logo": "assets/logos/clipcat.png",
+      "size": 12345344
     },
     {
       "id": "apexshot",
@@ -203,7 +219,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/apex-shot/apexshot",
-      "logo": "assets/logos/apexshot.png"
+      "logo": "assets/logos/apexshot.png",
+      "size": 92211200
     },
     {
       "id": "tokimo",
@@ -215,7 +232,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/tokimo-lab/tokimo-package-universal-archiver",
-      "logo": "assets/logos/tokimo.png"
+      "logo": "assets/logos/tokimo.png",
+      "size": 47104
     },
     {
       "id": "skim",
@@ -227,7 +245,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/skim-rs/skim",
-      "logo": "assets/logos/skim.png"
+      "logo": "assets/logos/skim.png",
+      "size": 104777728
     },
     {
       "id": "rofi",
@@ -239,7 +258,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/davatorium/rofi?tab=readme-ov-file",
-      "logo": "assets/logos/rofi.png"
+      "logo": "assets/logos/rofi.png",
+      "size": 33238016
     },
     {
       "id": "skykeep",
@@ -251,7 +271,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/YashwanthKamireddi/Skykeep",
-      "logo": "assets/logos/skykeep.png"
+      "logo": "assets/logos/skykeep.png",
+      "size": 94802944
     },
     {
       "id": "clock",
@@ -263,7 +284,8 @@
       "canDisable": false,
       "canRemove": false,
       "url": "https://github.com/Mentetiq/clock-ruston",
-      "logo": "assets/logos/clock.png"
+      "logo": "assets/logos/clock.png",
+      "size": 2867200
     },
     {
       "id": "kalker",
@@ -275,7 +297,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/PaddiM8/kalker",
-      "logo": "assets/logos/kalker.png"
+      "logo": "assets/logos/kalker.png",
+      "size": 2932736
     },
     {
       "id": "blue-recorder",
@@ -287,7 +310,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/xlmnxp/blue-recorder",
-      "logo": "assets/logos/blue-recorder.png"
+      "logo": "assets/logos/blue-recorder.png",
+      "size": 8188928
     },
     {
       "id": "crossterm",
@@ -299,7 +323,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/crossterm-rs/crossterm",
-      "logo": "assets/logos/crossterm.png"
+      "logo": "assets/logos/crossterm.png",
+      "size": 31136768
     },
     {
       "id": "libmic-rs",
@@ -311,7 +336,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/kumarUjjawal/libmic-rs",
-      "logo": "assets/logos/libmic-rs.png"
+      "logo": "assets/logos/libmic-rs.png",
+      "size": 1604608
     },
     {
       "id": "self_update",
@@ -323,7 +349,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/jaemk/self_update",
-      "logo": "assets/logos/self_update.png"
+      "logo": "assets/logos/self_update.png",
+      "size": 2618368
     },
     {
       "id": "update-informer",
@@ -335,7 +362,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/mgrachev/update-informer",
-      "logo": "assets/logos/update-informer.png"
+      "logo": "assets/logos/update-informer.png",
+      "size": 0
     },
     {
       "id": "pop-os-upgrade",
@@ -347,7 +375,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/pop-os/upgrade",
-      "logo": "assets/logos/pop-os-upgrade.png"
+      "logo": "assets/logos/pop-os-upgrade.png",
+      "size": 0
     },
     {
       "id": "file-converter",
@@ -359,7 +388,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/BrunoCostaPrado/File-Converter",
-      "logo": "assets/logos/file-converter.png"
+      "logo": "assets/logos/file-converter.png",
+      "size": 0
     },
     {
       "id": "powershell",
@@ -371,7 +401,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/PowerShell/PowerShell",
-      "logo": "assets/logos/powershell.png"
+      "logo": "assets/logos/powershell.png",
+      "size": 0
     },
     {
       "id": "rusnapshot",
@@ -383,7 +414,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/Edu4rdSHL/rusnapshot",
-      "logo": "assets/logos/rusnapshot.png"
+      "logo": "assets/logos/rusnapshot.png",
+      "size": 0
     },
     {
       "id": "timeshift",
@@ -395,7 +427,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/linuxmint/timeshift",
-      "logo": "assets/logos/timeshift.png"
+      "logo": "assets/logos/timeshift.png",
+      "size": 0
     },
     {
       "id": "systemd-boot-conf",
@@ -407,7 +440,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/pop-os/systemd-boot-conf",
-      "logo": "assets/logos/systemd-boot-conf.png"
+      "logo": "assets/logos/systemd-boot-conf.png",
+      "size": 0
     },
     {
       "id": "atomic-rollback",
@@ -419,7 +453,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/PlasticRocket/atomic-rollback",
-      "logo": "assets/logos/atomic-rollback.png"
+      "logo": "assets/logos/atomic-rollback.png",
+      "size": 0
     },
     {
       "id": "smartmontools",
@@ -431,7 +466,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/smartmontools/smartmontools",
-      "logo": "assets/logos/smartmontools.png"
+      "logo": "assets/logos/smartmontools.png",
+      "size": 0
     },
     {
       "id": "lsblk-rs",
@@ -443,7 +479,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/FyraLabs/lsblk-rs",
-      "logo": "assets/logos/lsblk-rs.png"
+      "logo": "assets/logos/lsblk-rs.png",
+      "size": 0
     },
     {
       "id": "nix",
@@ -455,7 +492,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/NixOS/nix",
-      "logo": "assets/logos/nix.png"
+      "logo": "assets/logos/nix.png",
+      "size": 0
     },
     {
       "id": "blkid",
@@ -467,7 +505,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/cholcombe973/blkid",
-      "logo": "assets/logos/blkid.png"
+      "logo": "assets/logos/blkid.png",
+      "size": 0
     },
     {
       "id": "tracing",
@@ -479,7 +518,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/tokio-rs/tracing",
-      "logo": "assets/logos/tracing.png"
+      "logo": "assets/logos/tracing.png",
+      "size": 0
     },
     {
       "id": "tracing-logfmt",
@@ -491,7 +531,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/EmbarkStudios/tracing-logfmt",
-      "logo": "assets/logos/tracing-logfmt.png"
+      "logo": "assets/logos/tracing-logfmt.png",
+      "size": 0
     },
     {
       "id": "codex",
@@ -503,7 +544,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/openai/codex",
-      "logo": "assets/logos/codex.png"
+      "logo": "assets/logos/codex.png",
+      "size": 0
     },
     {
       "id": "opencode-rune",
@@ -515,7 +557,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/anomalyco/opencode-rune",
-      "logo": "assets/logos/opencode-rune.png"
+      "logo": "assets/logos/opencode-rune.png",
+      "size": 0
     },
     {
       "id": "theta",
@@ -527,7 +570,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/Mentetiq/theta",
-      "logo": "assets/logos/theta.png"
+      "logo": "assets/logos/theta.png",
+      "size": 0
     },
     {
       "id": "rustunnel",
@@ -539,7 +583,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/joaoh82/rustunnel",
-      "logo": "assets/logos/rustunnel.png"
+      "logo": "assets/logos/rustunnel.png",
+      "size": 0
     },
     {
       "id": "rustontun",
@@ -551,7 +596,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/Mentetiq/rustontun",
-      "logo": "assets/logos/rustontun.png"
+      "logo": "assets/logos/rustontun.png",
+      "size": 0
     },
     {
       "id": "prism",
@@ -563,7 +609,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/FortoGraphy/prism-download-manager",
-      "logo": "assets/logos/prism.png"
+      "logo": "assets/logos/prism.png",
+      "size": 0
     },
     {
       "id": "artcraft",
@@ -575,7 +622,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/storytold/artcraft",
-      "logo": "assets/logos/artcraft.png"
+      "logo": "assets/logos/artcraft.png",
+      "size": 0
     },
     {
       "id": "fontcraft",
@@ -587,7 +635,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/storytold/fontcraft",
-      "logo": "assets/logos/fontcraft.png"
+      "logo": "assets/logos/fontcraft.png",
+      "size": 0
     },
     {
       "id": "photocraft",
@@ -599,7 +648,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://getartcraft.com/apps/photocraft",
-      "logo": "assets/logos/photocraft.png"
+      "logo": "assets/logos/photocraft.png",
+      "size": 1409136640
     },
     {
       "id": "vectorcraft",
@@ -611,7 +661,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://getartcraft.com/apps/vectorcraft",
-      "logo": "assets/logos/vectorcraft.png"
+      "logo": "assets/logos/vectorcraft.png",
+      "size": 1409136640
     },
     {
       "id": "filmcraft",
@@ -623,7 +674,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://getartcraft.com/apps/filmcraft",
-      "logo": "assets/logos/filmcraft.png"
+      "logo": "assets/logos/filmcraft.png",
+      "size": 1409136640
     },
     {
       "id": "lightcraft",
@@ -635,7 +687,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://getartcraft.com/apps/lightcraft",
-      "logo": "assets/logos/lightcraft.png"
+      "logo": "assets/logos/lightcraft.png",
+      "size": 1409136640
     },
     {
       "id": "pdfcraft",
@@ -647,7 +700,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://getartcraft.com/apps/pdfcraft",
-      "logo": "assets/logos/pdfcraft.png"
+      "logo": "assets/logos/pdfcraft.png",
+      "size": 1409136640
     },
     {
       "id": "effectcraft",
@@ -659,7 +713,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://getartcraft.com/apps/effectcraft",
-      "logo": "assets/logos/effectcraft.png"
+      "logo": "assets/logos/effectcraft.png",
+      "size": 1409136640
     },
     {
       "id": "designcraft",
@@ -671,7 +726,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://getartcraft.com/apps/designcraft",
-      "logo": "assets/logos/designcraft.png"
+      "logo": "assets/logos/designcraft.png",
+      "size": 1409136640
     },
     {
       "id": "anicraft",
@@ -683,7 +739,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://getartcraft.com/apps/anicraft",
-      "logo": "assets/logos/anicraft.png"
+      "logo": "assets/logos/anicraft.png",
+      "size": 1409136640
     },
     {
       "id": "texturecraft",
@@ -695,7 +752,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://getartcraft.com/apps/texturecraft",
-      "logo": "assets/logos/texturecraft.png"
+      "logo": "assets/logos/texturecraft.png",
+      "size": 1409136640
     },
     {
       "id": "materialcraft",
@@ -707,7 +765,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://getartcraft.com/apps/materialcraft",
-      "logo": "assets/logos/materialcraft.png"
+      "logo": "assets/logos/materialcraft.png",
+      "size": 1409136640
     },
     {
       "id": "wordcraft",
@@ -719,7 +778,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://getartcraft.com/apps/wordcraft",
-      "logo": "assets/logos/wordcraft.png"
+      "logo": "assets/logos/wordcraft.png",
+      "size": 1409136640
     },
     {
       "id": "gridcraft",
@@ -731,7 +791,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://getartcraft.com/apps/gridcraft",
-      "logo": "assets/logos/gridcraft.png"
+      "logo": "assets/logos/gridcraft.png",
+      "size": 1409136640
     },
     {
       "id": "deckcraft",
@@ -743,7 +804,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://getartcraft.com/apps/deckcraft",
-      "logo": "assets/logos/deckcraft.png"
+      "logo": "assets/logos/deckcraft.png",
+      "size": 1409136640
     },
     {
       "id": "cadcraft",
@@ -755,7 +817,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://getartcraft.com/apps/cadcraft",
-      "logo": "assets/logos/cadcraft.png"
+      "logo": "assets/logos/cadcraft.png",
+      "size": 1409136640
     },
     {
       "id": "soundcraft",
@@ -767,7 +830,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://getartcraft.com/apps/soundcraft",
-      "logo": "assets/logos/soundcraft.png"
+      "logo": "assets/logos/soundcraft.png",
+      "size": 1409136640
     },
     {
       "id": "figcraft",
@@ -779,7 +843,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://getartcraft.com/apps/figcraft",
-      "logo": "assets/logos/figcraft.png"
+      "logo": "assets/logos/figcraft.png",
+      "size": 1409136640
     },
     {
       "id": "typst",
@@ -791,7 +856,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/typst/typst",
-      "logo": "assets/logos/typst.png"
+      "logo": "assets/logos/typst.png",
+      "size": 0
     },
     {
       "id": "clash-verge-rev",
@@ -803,7 +869,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/clash-verge-rev/clash-verge-rev",
-      "logo": "assets/logos/clash-verge-rev.png"
+      "logo": "assets/logos/clash-verge-rev.png",
+      "size": 0
     },
     {
       "id": "yoinks",
@@ -815,7 +882,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/pablostanley/yoinks",
-      "logo": "assets/logos/yoinks.png"
+      "logo": "assets/logos/yoinks.png",
+      "size": 0
     },
     {
       "id": "welcome",
@@ -827,7 +895,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/Mentetiq/rustonos-welcome",
-      "logo": "assets/logos/welcome.png"
+      "logo": "assets/logos/welcome.png",
+      "size": 25943040
     },
     {
       "id": "rustic-backup",
@@ -839,7 +908,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/rustic-rs/rustic",
-      "logo": "assets/logos/rustic-backup.png"
+      "logo": "assets/logos/rustic-backup.png",
+      "size": 0
     },
     {
       "id": "rustdesk",
@@ -851,7 +921,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/rustdesk/rustdesk",
-      "logo": "assets/logos/rustdesk.png"
+      "logo": "assets/logos/rustdesk.png",
+      "size": 0
     },
     {
       "id": "odilia",
@@ -863,7 +934,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/odilia-app/odilia",
-      "logo": "assets/logos/odilia.png"
+      "logo": "assets/logos/odilia.png",
+      "size": 0
     },
     {
       "id": "ferrokey",
@@ -875,7 +947,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/infinityabundance/ferrokey",
-      "logo": "assets/logos/ferrokey.png"
+      "logo": "assets/logos/ferrokey.png",
+      "size": 0
     },
     {
       "id": "rustyrar",
@@ -887,7 +960,8 @@
       "canDisable": true,
       "canRemove": true,
       "url": "https://github.com/Sujalx77/Rustyrar",
-      "logo": "assets/logos/rustyrar.png"
+      "logo": "assets/logos/rustyrar.png",
+      "size": 562176
     }
   ]
 }
