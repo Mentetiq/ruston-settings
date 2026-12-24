@@ -1,5 +1,5 @@
 {
-  "_comment": "Каталог приложений RustonOS (синхронизирован с RustonOS/apps/catalog.json). Используется для управления приложениями в Ruston Settings.",
+  "_comment": "Каталог приложений RustonOS (синхронизирован с RustonOS/apps/catalog.json, включая 74 позиции).",
   "apps": [
     {
       "id": "rustyfiles",
@@ -262,7 +262,7 @@
       "gradient": "#52acff,#2551d4",
       "canDisable": false,
       "canRemove": false,
-      "url": "https://github.com/Mentetiq/ruston-clock",
+      "url": "https://github.com/Mentetiq/clock-ruston",
       "logo": "assets/logos/clock.png"
     },
     {
@@ -826,7 +826,7 @@
       "gradient": "#ff9a6a,#e23d62",
       "canDisable": true,
       "canRemove": true,
-      "url": "",
+      "url": "https://github.com/Mentetiq/rustonos-welcome",
       "logo": "assets/logos/welcome.png"
     },
     {
@@ -876,6 +876,18 @@
       "canRemove": true,
       "url": "https://github.com/infinityabundance/ferrokey",
       "logo": "assets/logos/ferrokey.png"
+    },
+    {
+      "id": "rustyrar",
+      "name": "Rustyrar",
+      "description": "Архиватор RAR/ZIP на Rust; альтернатива tokimo для своего Archive",
+      "category": "standard",
+      "icon": "archive",
+      "gradient": "#ff9a6a,#e23d62",
+      "canDisable": true,
+      "canRemove": true,
+      "url": "https://github.com/Sujalx77/Rustyrar",
+      "logo": "assets/logos/rustyrar.png"
     }
   ]
 }

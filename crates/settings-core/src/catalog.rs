@@ -59,7 +59,7 @@ mod tests {
     #[test]
     fn catalog_loads_sample_apps() {
         let list = apps();
-        assert_eq!(list.len(), 73);
+        assert_eq!(list.len(), 74);
         let mut ids = std::collections::BTreeSet::new();
         for app in list {
             assert!(ids.insert(app.id.as_str()), "дубликат id: {}", app.id);
